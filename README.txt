@@ -1,0 +1,51 @@
+Agent-Generated Dexterous Humanoid Manipulation — class-project report
+Authors: Dvij Kalaria and Zi Wang (as named in the supplied presentation)
+Prepared December 5, 2026
+
+CONTENTS
+main.tex              Editable report; first page is the required extended abstract
+references.bib        References, including the supplied prior manuscript and slides
+figures/              Six PDF and PNG figure sets
+source_assets/        Only the project image assets used to reproduce figures
+make_figures.py       Deterministic figure and Wilson-interval generation
+presentation_results.csv  Exact presentation counts, preserving denominators
+figure_provenance.json    Origin and interpretation of every figure
+evidence_manifest.json   Source files, hashes, inspected contracts, and claim limits
+validation.json          Build, page, count, and citation checks
+extended_abstract.pdf     Standalone first page
+
+BUILD
+Use XeLaTeX in Overleaf; upload this directory and select main.tex as the root.
+Standard local build: latexmk -xelatex main.tex
+Alternative: tectonic main.tex
+This report was compiled with a locally available Tectonic 0.15.0 executable.
+The included main.bbl permits reference inspection without running BibTeX.
+
+REMAKE FIGURES (optional; prebuilt PDFs are included)
+Python dependencies: matplotlib, numpy, Pillow
+Run: python make_figures.py
+All image inputs needed by this script are included. Figures preserve image
+aspect ratios. No new simulation or generated experimental imagery is involved.
+
+AUTHOR ITEMS TO COMPLETE
+1. Pick-and-place visual-policy counts are TBD in the supplied presentation.
+2. Hardware slide shows two examples but no scored trial set; no hardware rate
+   has been inferred from those images.
+3. Main result cells use the class presentation's aggregate counts. Link each
+   cell to its exact checkpoint, seed/pose manifest, hold and inference mode,
+   and scoring contract before treating the table as a controlled benchmark.
+4. The broad 'first whole-body + dexterous manipulation' claim was narrowed in
+   view of HumDex and DexWeave. The contribution is the agent-reference interface
+   and its integration with physical teachers and ego-only visual students.
+5. The implemented KD baseline uses a flow-matching loss and Euler sampling;
+   it is labeled DP/KD as a diffusion-family baseline, not an exact reproduction
+   of the original Diffusion Policy algorithm.
+
+SCOPE
+The pick teacher's 8966/9600 data yield, the three-case RL teacher diagnostic,
+the presentation's visual-student counts, and qualitative hardware examples
+are kept separate. The supplied ForceMan manuscript's nine-task hardware
+results are not imported into this class-project report.
+
+The existing docs/rss2027/paper directory and all training/evaluation runs were
+left untouched. This task created a report from existing evidence only.

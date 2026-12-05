@@ -1,0 +1,51 @@
+# VLA project report
+
+**From Language to Dexterous Humanoid Manipulation: Agent-Generated References, Physical Teachers, and Visual Students**
+
+Dvij Kalaria and Zi Wang
+
+- [Read the full report (PDF)](report.pdf) — 11 pages, including the one-page extended abstract.
+- [Read the extended abstract](extended_abstract.pdf).
+- [Edit the LaTeX source](main.tex).
+
+The report describes agent-guided kinematic reference generation, SONIC residual RL teachers with Wuji finger control, successful-rollout collection and randomized rendering, ego-view visual students, simulation evaluation, and qualitative hardware deployment.
+
+## Build
+
+In Overleaf, select `main.tex` as the main document and **XeLaTeX** as the compiler. All referenced figures and bibliography files are included.
+
+Locally, run either:
+
+```bash
+latexmk -xelatex main.tex
+```
+
+or:
+
+```bash
+tectonic main.tex
+```
+
+Both commands produce `main.pdf`. The checked-in `report.pdf` is the validated report snapshot.
+
+## Reproduce the figures
+
+Prebuilt PDF and PNG figures are in `figures/`; their source images are in `source_assets/`.
+
+```bash
+python -m pip install matplotlib numpy Pillow
+python make_figures.py
+```
+
+`presentation_results.csv` preserves the counts reported in the presentation. `figure_provenance.json`, `evidence_manifest.json`, and `validation.json` document figure sources, evidence boundaries, and report checks. Paths to experiment records in the evidence manifest refer to the original experiment workspace; these records and training datasets are not bundled here.
+
+## Evidence and remaining author updates
+
+- Pick and drawer student results are transcribed from the supplied presentation, with their original denominators.
+- Pick-and-place student results remain pending; no missing counts have been invented.
+- Hardware examples are qualitative because a scored hardware trial set was not supplied.
+- Teacher rollout yield, student evaluation results, and hardware examples are reported separately.
+- The implemented KD baseline uses flow matching and Euler sampling; the report identifies it as a diffusion-family baseline.
+- The novelty claim focuses on the reference-generation interface and integrated pipeline rather than claiming the first whole-body dexterous manipulation system.
+
+See [README.txt](README.txt) for the detailed source-package notes and author follow-ups.

@@ -1,0 +1,16 @@
+# LaTeX build artifacts (the compiled report.pdf and main.bbl are tracked)
+*.aux
+*.log
+*.out
+*.blg
+*.bcf
+*.run.xml
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+main.pdf
+
+# Python caches
+__pycache__/
+*.pyc
+.venv/

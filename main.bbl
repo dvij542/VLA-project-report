@@ -1,0 +1,82 @@
+\begin{thebibliography}{10}
+
+\bibitem{viral}
+Tairan He, Zi~Wang, Haoru Xue, et~al.
+\newblock {VIRAL}: Visual sim-to-real at scale for humanoid loco-manipulation.
+\newblock {\em arXiv preprint arXiv:2511.15200}, 2025.
+
+\bibitem{doorman}
+Haoru Xue, Tairan He, Zi~Wang, et~al.
+\newblock Opening the sim-to-real door for humanoid pixel-to-action policy
+  transfer.
+\newblock {\em arXiv preprint arXiv:2512.01061}, 2025.
+
+\bibitem{forceman}
+{Authors omitted in supplied manuscript}.
+\newblock Learning forceful whole-body humanoid manipulation from kinematic
+  task references, 2026.
+\newblock Unpublished manuscript supplied by the project authors; ForceMan
+  version 11. Distinct from this class-project evaluation.
+
+\bibitem{dreamvla}
+Kevin Park, Izat Rasyad, Dvij Kalaria, and Shankar Sastry.
+\newblock {DreamVLA}: From generated human motions to humanoid
+  vision-language-action policies.
+\newblock {\em arXiv preprint arXiv:2611.10872}, 2026.
+
+\bibitem{codeaspolicies}
+Jacky Liang, Wenlong Huang, Fei Xia, et~al.
+\newblock Code as policies: Language model programs for embodied control.
+\newblock {\em arXiv preprint arXiv:2209.07753}, 2022.
+
+\bibitem{kimodo}
+Davis Rempe, Mathis Petrovich, Ye~Yuan, et~al.
+\newblock Kimodo: Scaling controllable human motion generation.
+\newblock {\em arXiv preprint arXiv:2603.15546}, 2026.
+
+\bibitem{hmg}
+Kevin Lin, Ajay Mandlekar, Caelan~Reed Garrett, et~al.
+\newblock {HumanoidMimicGen}: Data generation for loco-manipulation via
+  whole-body planning.
+\newblock {\em arXiv preprint arXiv:2605.27724}, 2026.
+
+\bibitem{humdex}
+Liang Heng, Yihe Tang, Jiajun Xu, Henghui Bao, Di~Huang, and Yue Wang.
+\newblock {HumDex}: Humanoid dexterous manipulation made easy.
+\newblock {\em arXiv preprint arXiv:2603.12260}, 2026.
+
+\bibitem{dexweave}
+Naichuan Sun, Haotian Shen, Yizhang Zhang, et~al.
+\newblock {DexWeave}: Learning dexterous humanoid loco-manipulation from human
+  demonstrations.
+\newblock {\em arXiv preprint arXiv:2609.34724}, 2026.
+
+\bibitem{sonic}
+Zhengyi Luo, Ye~Yuan, Tingwu Wang, et~al.
+\newblock {SONIC}: Supersizing motion tracking for natural humanoid whole-body
+  control.
+\newblock {\em arXiv preprint arXiv:2511.07820}, 2025.
+
+\bibitem{dp}
+Cheng Chi, Zhenjia Xu, Siyuan Feng, et~al.
+\newblock Diffusion policy: Visuomotor policy learning via action diffusion.
+\newblock {\em arXiv preprint arXiv:2303.04137}, 2023.
+
+\bibitem{flow}
+Xingchao Liu, Chengyue Gong, and Qiang Liu.
+\newblock Flow straight and fast: Learning to generate and transfer data with
+  rectified flow.
+\newblock {\em arXiv preprint arXiv:2209.03003}, 2022.
+
+\bibitem{ppo}
+John Schulman, Filip Wolski, Prafulla Dhariwal, Alec Radford, and Oleg Klimov.
+\newblock Proximal policy optimization algorithms.
+\newblock {\em arXiv preprint arXiv:1707.06347}, 2017.
+
+\bibitem{presentation}
+Dvij Kalaria and Zi~Wang.
+\newblock Humanoid loco-manipulation from agent-generated motion priors, 2026.
+\newblock Class project presentation supplied by the authors, slides 8, 11, and
+  13.
+
+\end{thebibliography}

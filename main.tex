@@ -1,14 +1,446 @@
-\documentclass{article}
-\usepackage{graphicx} % Required for inserting images
-
-\title{VLA project report}
-\author{Dvij Kalaria}
-\date{December 2026}
-
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.72in,columnsep=0.26in]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,tabularx,array,xcolor,microtype}
+\usepackage{newtxtext,newtxmath}
+\usepackage{enumitem,caption,subcaption,url}
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\raggedright}{\thesection}{0.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\raggedright}{\thesubsection}{0.65em}{}
+\setlength{\emergencystretch}{3em}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{fancyhdr}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1em}
+\setlength{\textfloatsep}{10pt}
+\setlength{\floatsep}{8pt}
+\setlength{\intextsep}{8pt}
+\captionsetup{font=small,labelfont=bf}
+\setlist[itemize]{leftmargin=1.3em,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=1.5em,itemsep=2pt,topsep=3pt}
+\definecolor{navy}{HTML}{254F76}
+\pagestyle{fancy}
+\fancyhf{}\fancyhead[L]{\small Agent-Generated Dexterous Humanoid Manipulation}
+\fancyhead[R]{\small Course Project Report}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{13pt}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\SE}{\mathrm{SE}(3)}
+\newcommand{\SO}{\mathrm{SO}(3)}
+\newcommand{\FSQ}{\operatorname{FSQ}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\titletext}{From Language to Dexterous Humanoid Manipulation:\\Agent-Generated References, Physical Teachers, and Visual Students}
 \begin{document}
+\thispagestyle{empty}
+\begin{center}
+{\Large\bfseries\color{navy}\titletext\par}
+\vspace{9pt}
+{\large Dvij Kalaria \qquad Zi Wang}\par
+\vspace{4pt}
+{Course project report \;\textbullet\; December 5, 2026}
+\vspace{12pt}
+\end{center}
+\fontsize{11}{13}\selectfont
+\section*{Extended Abstract}
+Collecting demonstrations for humanoid manipulation is difficult because a human operator must coordinate balance, arm motion, and dexterous finger contacts through an imperfect teleoperation interface. Adding articulated hands increases both the control dimensionality and the precision required at contact. We study an alternative: use an LLM coding agent to turn a task description into executable programs that generate paired robot--object kinematic trajectories, learn their physical realization with a reinforcement-learning teacher, and distill the teacher into an egocentric visual policy.
 
-\maketitle
+The central representation is an \emph{interaction reference}: a time-aligned description of the robot's root, body joints, finger joints, and the object's pose or articulation. The reference makes desired behavior explicit without claiming that a kinematically plausible motion is physically executable. It also offers a common task interface: picking changes a free object's pose, placing adds transport and release, and drawer opening changes an articulation while maintaining a grasp. Instead of designing a new sequence of task-progress reward bonuses for each behavior, the teacher tracks the corresponding robot and object states using a common tracking formulation. Assets, contacts, initial-state distributions, and success predicates remain task dependent.
+
+LLMs are useful at the specification layer because manipulation instructions describe anatomical roles and contact transitions: reach with the wrist, oppose the thumb, close the fingers, lift, or pull along a drawer axis. A coding agent turns these descriptions into tool calls and trajectory-construction code. The shared tool interface includes text-to-motion generation with Kimodo, demonstration adaptation with HumanoidMimicGen, and contact-constrained inverse kinematics. Numerical kinematics and human inspection ground the semantic plan in joint limits, coordinate frames, and geometry. Reference generation itself uses no physical rollout. The project is an agent-assisted workflow, rather than a claim of fully autonomous planning or human-free supervision.
+
+We instantiate the pipeline on a Unitree G1 with two Wuji hands: 29 body joints and 20 joints per hand. The teacher uses a frozen SONIC controller at its 100k checkpoint. PPO predicts a 64-dimensional residual before SONIC's finite scalar quantization, together with 40 bounded finger corrections. Isaac Sim/PhysX supplies the contact dynamics; neither the object nor the floating robot base is kinematically attached during physical execution. Successful teacher rollouts provide both recorded robot--object motion and the commands actually applied. We replay these recordings for visually randomized rendering and export synchronized data in LeRobot format. The visual students use a single ego RGB view, body joint angles, and gravity, without measured hand angles. They predict the shared 104-dimensional action interface: 64 SONIC values and 20 joint targets for each hand. We compare a diffusion-family KD baseline with GR00T N1.7 ES and CR.
+
+The completed pick data release contains 8,966 successful episodes from 9,600 attempted references (93.4\%). In the project presentation's closed-loop simulation results, pick success is 15/20 for KD, 17/20 for ES, and 13/30 for CR; drawer-opening success is 11/20, 8/20, and 6/20, respectively. We also construct a pick-and-place task, whose quantitative student results are pending, and present qualitative pick deployment on the physical G1 with Wuji hands. The denominators are small and unequal, and the presentation does not establish paired evaluation conditions for every model; these results are descriptive rather than a controlled ranking of architectures.
+
+The contribution is an integrated, reproducible route from semantic task intent to whole-body dexterous interaction and ego-visual control. The study shows how reference programs can organize task design, how physical learning repairs contact errors, and how successful execution becomes supervision for a deployable student. It also identifies remaining limits: human-guided reference revision, sensitivity to contact and camera conventions, incomplete evaluation coverage, and the need for systematic hardware trials. We do not claim to be the first work on whole-body dexterous manipulation; the distinct emphasis is the coding-agent reference interface and its end-to-end integration with physical teachers and visual students.
+
+\normalsize
+\clearpage
+\twocolumn[
+\begin{center}
+{\Large\bfseries\color{navy}\titletext\par}
+\vspace{8pt}
+{Dvij Kalaria \qquad Zi Wang}
+\end{center}
+\begin{minipage}{\textwidth}
+\small\textbf{Abstract.}
+Teleoperation remains a costly bottleneck for learning humanoid manipulation, particularly when whole-body control must be coordinated with high-dimensional dexterous hands. We investigate whether LLM coding agents can help replace task-specific demonstration collection with executable interaction references. An agent orchestrates motion-generation, motion-adaptation, and contact-IK tools to construct paired robot--object kinematic trajectories. A privileged reinforcement-learning teacher then co-tracks the robot and object in physics, correcting a frozen SONIC motion prior through latent residuals and explicit Wuji finger commands. Successful physical executions are rendered under visual randomization and distilled into ego-camera students with a common 104-dimensional body-token and finger-target interface. We instantiate pick, pick-and-place, and drawer-opening tasks on a Unitree G1 with Wuji hands. The pick release contains 8,966 successful demonstrations from 9,600 attempts. Presentation-reported visual-policy results reach 17/20 successes for pick and 11/20 for drawer opening, with different student architectures leading on the two tasks. Pick-and-place evaluation remains pending; hardware pick deployment is demonstrated qualitatively. The study supports reference trajectories as a reusable task-specification interface while exposing the importance of contact geometry, action-label fidelity, camera alignment, and careful evaluation provenance.
+\vspace{12pt}
+\end{minipage}
+]
 
 \section{Introduction}
+A humanoid equipped with articulated hands is an appealing platform for everyday manipulation: its legs, torso, arms, wrists, and fingers provide many of the anatomical structures through which people interact with their surroundings. Those same degrees of freedom make demonstrations expensive to collect. A teleoperator must coordinate an entire body while forming precise finger contacts, often without reliable force feedback and through a retargeting interface that differs from the robot's geometry. A plausible reach is not enough: the hand must close around the object at the correct location and time, the wrist must maintain a useful grasp, and the body must remain balanced as contact forces change.
 
+Language provides a different source of structure. A person can explain drawer opening as approaching the cabinet, aligning the palm with a handle, curling the fingers around it, and pulling while stabilizing the body. An LLM can express such a decomposition and associate the relevant roles with named body parts. A humanoid's human-like form factor makes this a useful hypothesis for generation: semantic descriptions of reaching, grasping, lifting, and bracing can be connected to robot links and joints. However, semantic knowledge alone does not determine a reachable wrist pose, a collision-free path, or a feasible grasp. Our approach uses a coding agent to invoke numerical tools and generate inspectable programs, rather than asking a language model to directly emit high-rate motor commands.
+
+Simulation supplies the missing interaction dynamics. Visual sim-to-real systems such as VIRAL and DoorMan demonstrate the effectiveness of privileged teachers, visual distillation, and domain randomization~\cite{viral,doorman}. Many task-oriented RL systems nevertheless require substantial specification of progress rewards, resets, and contact behavior. A scalar bonus for lifting an object does not tell the learner which wrist path, finger posture, or body configuration to use. We instead encode this intent as a paired robot--object reference. The teacher learns to physically realize the reference while retaining the task's independent success definition. The goal is to reduce repeated task-specific reward design, not to eliminate all task modeling or hyperparameter choices.
+
+Our formulation follows the reference-based teacher--student perspective of the accompanying ForceMan manuscript~\cite{forceman}, but studies a different emphasis: coordinated humanoid and dexterous-hand manipulation with an ego-only visual interface. Generated-interaction pipelines, including DreamVLA, already connect synthetic references, physical learning, and visual policies~\cite{dreamvla}. We therefore treat the contribution as an integrated system and empirical class-project study, not the invention of teacher--student learning or the first instance of whole-body dexterous control.
+
+The workflow has four stages (Fig.~\ref{fig:pipeline}). First, an agent constructs and revises a versioned kinematic reference bundle using shared generation and checking tools. Second, a task teacher learns residual corrections to a frozen SONIC controller and finger targets in Isaac Sim/PhysX. Third, the frozen teacher produces physical demonstrations whose executed states are rendered with scene and camera variation. Finally, visual students learn the applied commands and run closed loop through the same low-level body and hand controllers.
+
+Our contributions are:
+\begin{enumerate}
+\item \textbf{A common reference interface for interactive tasks.} Robot configurations, dexterous finger trajectories, and object poses or articulation states are specified together in executable agent-generated programs.
+\item \textbf{An integrated whole-body and dexterous learning pipeline.} A frozen body-control prior, latent-residual PPO teacher, explicit finger control, and success-filtered visual distillation share a consistent action contract.
+\item \textbf{A three-task study with explicit evidence boundaries.} We construct pick, pick-and-place, and drawer tasks, report visual-policy simulation results for pick and drawer, and show qualitative pick deployment on hardware. Quantitative pick-and-place and hardware success rates remain open.
+\end{enumerate}
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{figures/pipeline.pdf}
+\caption{\textbf{From semantic task intent to visual control.} Kinematic references specify robot and object motion; physics-trained teachers produce executed demonstrations; randomized rendering supplies visual observations; students predict the same body-token and hand-target interface. The agent operates during task construction, not inside the real-time motor-control loop.}
+\label{fig:pipeline}
+\end{figure*}
+
+\section{Related Work and Positioning}
+\paragraph{Language and motion tools.}
+Code as Policies demonstrates the use of language models to construct executable robot programs~\cite{codeaspolicies}. Our use of an agent is similarly programmatic, but its output is a reference-generation program for a high-dimensional humanoid interaction. Kimodo produces controllable kinematic human motion from text and spatial constraints~\cite{kimodo}. HumanoidMimicGen adapts source skills and combines them with whole-body planning to generate loco-manipulation data~\cite{hmg}. These tools offer complementary capabilities: broad motion structure, adaptation of an existing interaction, and precise geometric contact planning. Supplying these tools does not imply that every reference invokes every tool; a simple grasp correction may use only IK and interpolation.
+
+\paragraph{Whole-body dexterous manipulation.}
+HumDex studies whole-body dexterous teleoperation and learned hand retargeting~\cite{humdex}. DexWeave couples body--hand retargeting with whole-body policy learning and demonstrates dexterous interaction on G1 hardware~\cite{dexweave}. These works preclude an unqualified ``first whole-body humanoid plus dexterous manipulation'' claim. Our focus is instead how a coding-agent reference interface can feed physical teacher learning and ego-visual distillation while retaining explicit control of both hands.
+
+\paragraph{Physical teachers and visual students.}
+SONIC provides a scalable motion-tracking controller and latent interface for humanoid behavior~\cite{sonic}. VIRAL and DoorMan establish strong simulation-to-hardware visual control pipelines~\cite{viral,doorman}. DreamVLA uses generated motion references to guide physical learning and VLA supervision, including reference-conditioned corrective data aggregation~\cite{dreamvla}. We use offline, successful-teacher data in the reported pipeline and do not claim that corrective DAgger was performed here. Our student comparison includes the repository's diffusion-family KD baseline and GR00T N1.7 ES/CR variants. Diffusion Policy motivates generative action-chunk prediction~\cite{dp}; the inspected KD implementation specifically uses a rectified-flow-style loss and Euler sampling~\cite{flow}, so it should not be confused with a verbatim reproduction of the original Diffusion Policy algorithm.
+
+\section{Task Interface and Platform}
+\subsection{Robot, object, and action spaces}
+The platform is a Unitree G1 with two Wuji hands. We write the robot configuration as
+\begin{equation}
+q=(T_B,q^b,q^L,q^R),\quad T_B\in\SE,
+\end{equation}
+where $q^b\in\R^{29}$ contains the body joints and $q^L,q^R\in\R^{20}$ contain the finger joints. There are 69 actuated joints in addition to the floating root pose. For a free object, $x^o\in\SE$ contains its pose; for a drawer, $x^o=d\in\R$ denotes prismatic displacement, together with the cabinet geometry that defines the drawer axis and handle pose. Velocities are stored or derived with the same timestamps and coordinate conventions.
+
+A task specification is
+\begin{equation}
+\mathcal{T}_k=(\mathcal{A}_k,\mathcal{R}_k,p_k(s_0,\theta),\mathcal{E}_k),
+\label{eq:task}
+\end{equation}
+where $\mathcal{A}_k$ contains assets, $\mathcal{R}_k$ is a reference distribution, $p_k$ defines compatible initial states and physical parameters, and $\mathcal{E}_k$ is an independent episode-success predicate. A reference is
+\begin{equation}
+\bar\tau=\{(\bar T_{B,t},\bar q^b_t,\bar q^L_t,\bar q^R_t,
+\bar x^o_t,\phi_t)\}_{t=0}^{T}.
+\label{eq:reference}
+\end{equation}
+Here $\phi_t$ denotes phase information available to construction tools or teacher observations. A contact plan may additionally associate a named finger, palm, or foot with a target surface over a time interval. It is a constraint on intended motion, not a simulator weld.
+
+The shared interface is general across free and articulated objects, but does not imply that one trained policy solves arbitrary tasks. Each task still needs assets, initial states, references, and a success rule; the project trains task-specific policies. We keep these choices separate from the reusable teacher and student machinery.
+
+\subsection{Three task instances}
+\paragraph{Pick from table.}
+The right hand approaches a free object on a circular table, closes around it, and lifts it into a sustained hold. Object position, orientation, and table height vary through the reference bundle and scene specification. In the latest pick generation, object yaw spans $0$--$90^\circ$ while the approach construction uses a common zero-yaw convention; the agent does not rotate the entire approach sideways merely because the object is yawed. The reference aligns wrist motion, finger closure, and object lift.
+
+The verified pick success contract requires the whole object to remain more than 2\,cm above the table, without object--table contact exceeding 0.02\,N, for the final 2\,s. The robot must remain upright, with no fall or object drop. The implementation rejects root height below 0.45\,m or projected gravity $g_z>-0.4$, and object height below 0.3\,m. \emph{Fingertip contact and object uprightness are not required by this contract.} Contact counts and object tilt can be diagnostic without redefining success. This prevents a disagreement about fingertip sensors from silently changing reported outcomes.
+
+\paragraph{Pick and place.}
+The robot first grasps the object, transports it to a basket, and releases it. Compared with pickup, the reference adds a target container, a transport segment, and a transition from grasp retention to release. Grasp success alone is insufficient: a completed task must leave the object in the target container after release. The presentation contains kinematic and rendered examples for this task but marks its quantitative visual-policy evaluation as TBD. We preserve that status rather than inferring a placement rate from pickup results.
+
+\paragraph{Open top drawer.}
+The hand approaches the upper drawer's handle, establishes a grasp, and pulls along the drawer's prismatic direction while the whole-body controller maintains support. The object-state adapter exposes drawer displacement and its reference velocity. The task combines a small contact target, finger timing, sustained pulling, and body stabilization. Drawer opening and a specified multi-finger grasp are distinct metrics: opening can occur with a different contact pattern. The presentation reports task success without a complete scoring manifest; we report those counts as supplied and do not silently equate them to a stricter finger-contact criterion from a different experiment.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{figures/tasks.pdf}
+\caption{\textbf{Task instances from the project presentation.} Pick, pick-and-place, and top-drawer opening share the body-token/finger interface and paired robot--object representation. These rendered examples illustrate scene construction; they are not themselves evidence of successful visual-policy rollouts. Quantitative pick-and-place results are pending.}
+\label{fig:tasks}
+\end{figure*}
+
+\section{Agent-Guided Kinematic Reference Generation}
+\subsection{Semantic decomposition into numerical constraints}
+The agent receives a language description, the robot's named joints and links, scene assets, and optional source motions. It decomposes an interaction into phases such as approach, pre-grasp, closure, lift, transport, release, and retreat. A phase specifies which variables may change and which must be preserved. For example, changing a wrist's translational approach need not rotate the hand, and editing four fingers need not overwrite a user-specified thumb posture.
+
+This separation proved important in practice. Instructions such as ``approach at $45^\circ$'' are ambiguous unless the plane, reference frame, and controlled quantity are named. A $45^\circ$ translation in the horizontal plane differs from a downward approach or a $45^\circ$ hand rotation. Likewise, moving an object relative to a hand requires a transform convention, not an unspecified world-space offset. We make these distinctions explicit in the generator and inspect the resulting motion in Viser before physics training.
+
+The generated artifact is executable code plus a manifest of source motions, assets, joint ordering, transforms, timing, and constraints. The agent can revise the program using human feedback or numerical diagnostics. We do not measure a one-shot autonomous generation success rate, and the demonstrated workflow includes repeated human-guided revision. Its benefit is that semantic changes become reproducible program edits and can be propagated through a bundle, rather than manually posing every frame.
+
+\subsection{Shared generation tools}
+\paragraph{Text-to-motion.}
+Kimodo can provide coherent body motion or transition segments conditioned on text and spatial keyframes~\cite{kimodo}. The agent expresses a task phase as paths, headings, or boundary poses, then retargets the generated motion to G1. Text-to-motion supplies a useful body prior; it does not directly specify every Wuji joint or guarantee contact with the final object mesh.
+
+\paragraph{Motion reuse and augmentation.}
+Existing references can be split into functional segments and adapted to new scene configurations. HumanoidMimicGen provides a model for this skill-adaptation and planning interface~\cite{hmg}. In the pick development, imported motion fragments were retargeted and then expanded into larger bundles; later revisions changed placement, orientation range, and contact geometry. This is a mixture of reuse and synthesis, so the report does not claim that all motions were generated from text alone or that no source demonstration was ever involved.
+
+\paragraph{Contact IK.}
+Contact-aware IK converts desired wrist, palm, or fingertip geometry into joint trajectories. A representative construction objective is
+\begin{align}
+\min_{q_{0:T}}\;&\sum_t \bigl[
+\lambda_p\|p_H(q_t)-\bar p_{H,t}\|^2\nonumber\\
+&+\lambda_R\|\log(\bar R_{H,t}^{\mathsf T}R_H(q_t))\|^2
++\lambda_q\|q_t-q_t^{\mathrm{seed}}\|^2\bigr]\nonumber\\
+&+\lambda_v\sum_t\|q_{t+1}-q_t\|^2,
+\label{eq:ik}
+\end{align}
+subject to joint limits, specified fixed coordinates, and available clearance constraints. This equation describes the role of the IK tool; it is not a claim that every reference used one identical optimizer or set of weights. A reaching edit can preserve lower-body reference joints, pelvis pose, and waist roll/pitch while solving for the arm. These are reference constraints; they do not fix the robot's root during subsequent physical rollouts.
+
+\subsection{Coherent hand--object motion}
+Finger schedules interpolate from saved open postures to a grasp configuration. The saved thumb posture is preserved unless the task explicitly calls for a change. Finger wrap can be adjusted against object geometry while preserving joint limits and temporal continuity. Equal numerical flexion across fingers and equal geometric contact are different objectives because finger lengths and attachment locations differ.
+
+For a grasp segment, the relative transform is defined at a reference grasp time $t_g$:
+\begin{equation}
+T_{HO}=T_H(t_g)^{-1}\bar T_O(t_g),\qquad
+\bar T_O(t)=T_H(t)T_{HO}.
+\label{eq:grasp}
+\end{equation}
+This convention maintains the same grasp across transformed trajectories. For a drawer, the handle transform instead follows the cabinet's articulation map, $T_H\approx T_{\mathrm{handle}}(d)T_{\mathrm{grasp}}$. Support and release phases need their own constraints. If a task requires an upright object, the hand path must be solved consistently with that orientation; arbitrary hand rotation and a rigid relative grasp cannot both be imposed independently.
+
+When lowering a table and object by 3\,cm, we retarget the corresponding wrist and finger reference instead of changing only the rendered scene. When shifting the object's reachable range, we preserve the robot's initial arm posture and smoothly blend the change into the approach. Collision-aware waypoints can move the wrist outward before lifting near the torso. Such edits illustrate why a reference must couple body, hand, and object state rather than store independent pose sequences.
+
+\subsection{Checks before training}
+The construction stage checks finite values, timestamp agreement, joint ordering, limits, smoothness, hand--object consistency, and sampled clearance. Visual inspection catches semantic errors that numeric bounds alone miss. References are then frozen and hashed before encoding or training. No physical simulation is used to manufacture the kinematic reference: any later physical test is a separate validation stage, with its own outputs. Passing these checks establishes kinematic consistency, not dynamic feasibility or task success.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{figures/references.pdf}
+\caption{\textbf{Inspectable kinematic references.} Viser examples from the supplied presentation show pick-and-place and drawer reference construction. The reference is an explicit program output that can be inspected and edited before physical training. It is not an executed robot demonstration.}
+\label{fig:references}
+\end{figure}
+
+\section{Learning a Physical Residual Teacher}
+\subsection{Frozen SONIC body controller}
+We use the frozen SONIC 100k checkpoint~\cite{sonic}. The reference encoder consumes the body-motion window and reference orientations expressed using the live robot's heading convention. The inspected pick implementation supplies ten future body position/velocity samples, together with orientation features, and obtains a 64-dimensional pre-quantization latent. The dynamic decoder consumes the corrected token and live proprioceptive history, including body joint state and previous decoder actions. Joint order, quaternion convention, heading frame, and history timing must match the original controller; changing any of these can create wobble that is unrelated to task difficulty.
+
+The teacher's action is $a_t^T=(\Delta z_t,\Delta f_t)$, with $\Delta z_t\in\R^{64}$ and $\Delta f_t\in\R^{40}$. Its body path is
+\begin{align}
+z_t &= \FSQ\big(E_{\mathrm{SONIC}}(\bar\tau,t)+0.1\Delta z_t\big),\label{eq:token}\\
+u^b_t &= D_{\mathrm{SONIC}}(z_t,h_t^b).\label{eq:decoder}
+\end{align}
+The residual is added \emph{before} finite scalar quantization. The encoder and decoder remain frozen. SONIC converts the token and live history into 29 body position targets; the teacher does not replace the whole-body controller with direct language commands.
+
+For the inspected pick controller, desired finger targets are
+\begin{align}
+f_t^\star &= \bar f_t+0.35\tanh(\Delta f_t),\nonumber\\
+u^f_t &= \clip_{\mathcal Q_f}\!\left[u^f_{t-1}+
+\clip(f_t^\star-u^f_{t-1},-0.04,0.04)\right].
+\label{eq:fingers}
+\end{align}
+At 50\,Hz, the per-step limiter corresponds to at most 2\,rad/s of commanded target change before joint-limit clipping. These values describe the inspected pick snapshot, not a universal hardware limit. Targets drive the native Wuji joint actuators. Actual finger state may lag the target under contact and actuator limits, which is precisely why kinematic closure must be tested in physics.
+
+\subsection{Privileged observations and co-tracking}
+The teacher observes the reference, live robot state, object pose or articulation, tracking errors, and phase. It can use quantities unavailable to a deployed camera policy, including measured finger state and exact simulator object state. For the pick environment, the inspected policy observation has 1,855 entries. This privileged observation vector is \emph{not} the visual student's input.
+
+The teacher maximizes the expected discounted tracking return using PPO~\cite{ppo}:
+\begin{equation}
+\max_\psi\;\mathbb E_{\bar\tau,s_0,\theta,\pi_\psi}
+\left[\sum_{t=0}^{T}\gamma^t r(s_t,\bar\tau_t)\right],
+\end{equation}
+with physical transition $s_{t+1}\sim P_\theta(s_{t+1}\mid s_t,u_t)$. The common reward family penalizes disagreement between actual and referenced robot and object state. The inspected pick reward uses Cauchy tracking kernels,
+\begin{equation}
+r_t=\Delta t\sum_j w_j\left(1+e_j(s_t,\bar\tau_t)/\sigma_j^2\right)^{-1},
+\label{eq:reward}
+\end{equation}
+where $e_j$ is a squared tracking error. Body and hand position/velocity, object position/orientation and linear/angular velocity, and palm position/orientation contribute to the sum. Hand-position kernels are averaged per joint so that one poorly tracked finger does not suppress credit for every other finger. Appendix~\ref{app:reward} gives the inspected pick parameters.
+
+Tracking the object is essential: a robot-only reference may reward a convincing mime even if the hand knocks the object away or fails to pull the drawer. Tracking the robot is also essential: an object-only objective underdetermines posture, approach, and grasp. Co-tracking expresses the desired interaction in both spaces. It does not remove the need to choose error scales, handle task-specific object representations, or terminate invalid physical states. We claim reuse of the formulation and software interface, not an audited assertion that every reward coefficient is identical across all tasks.
+
+\subsection{Physical execution and teacher verification}
+Isaac Sim/PhysX provides the physical rollouts. The robot's base and lower body remain dynamic; the free object's motion is determined by contact forces. For a drawer, motion is constrained by its modeled articulation, not scripted to its reference. No grasp attachment or kinematic object-following rule is used during teacher execution. Joint drives, contact settings, effort limits, and target slew limits are part of the frozen runtime contract.
+
+Training quality is assessed with frozen-policy rollouts and independent success predicates. Finite PPO loss, high tracking reward, and surviving the full reference horizon are not equivalent to successful manipulation. We preserve failed attempts in the experiment record, even when only successful trajectories enter student training. As a qualitative implementation check, a local three-reference evaluation of pick teacher checkpoint 6999 completed all three pickup-and-hold trials. Figure~\ref{fig:teacher} shows one of these physical rollouts; this small diagnostic is not a broad generalization estimate or a visual-student result.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{figures/physical_teacher.pdf}
+\caption{\textbf{Physical teacher execution.} Start, intermediate, and terminal frames from one existing local Isaac Sim/PhysX rollout of pick teacher checkpoint 6999, with the existing reference-marker visualization enabled. The object is contact-driven and remains lifted at the end. This illustrative trial belongs to a three-reference teacher diagnostic, separate from the student results in Table~\ref{tab:results}.}
+\label{fig:teacher}
+\end{figure*}
+
+\section{From Physical Rollouts to Visual Demonstrations}
+\subsection{Freeze, execute, filter, and record}
+After teacher training, we freeze the policy and select reference/seed combinations before observing outcomes. Each rollout records the executed root and joint states, object or drawer state, and applied action commands at synchronized timestamps. In particular, the action label is
+\begin{equation}
+a_t^{\mathrm{data}}=[z_t^{\mathrm{applied}},u_t^{f,L},u_t^{f,R}]\in\R^{104}.
+\label{eq:dataaction}
+\end{equation}
+It is neither the uncorrected reference token nor the measured finger position. The applied finger target and measured finger state differ under actuator dynamics and contact. Recording the correct quantity is necessary for the student to reproduce the teacher's control decisions.
+
+Only episodes satisfying the frozen success contract are exported as demonstrations. A failed attempt remains a failed attempt in the denominator; it is not hidden by rendering only successful clips. The verified pick release contains 9,600 attempts, 8,966 successes, and 634 failures across 600 seeds. Its exported 6,285,166 frames equal $8,966\times701$: each episode includes 100 initial-hold steps and the 600-step motion, with the initial state retained. The teacher is deterministic PPO checkpoint 6999 composed with SONIC 100k. These are teacher data-generation statistics, not the probability that a student succeeds.
+
+\subsection{LatGen: replay states, vary appearance}
+LatGen replays the recorded physical robot and object states to render observations. This separates expensive physical interaction from appearance sampling. The render replay is allowed to set recorded states because it is reproducing an already-executed demonstration; it must not substitute the desired kinematic object trajectory for a failed physical rollout.
+
+The current pick recipe randomizes table, object, and floor materials; wall colors; and lighting. For the robot body, it preserves the source diffuse colors while varying roughness, metallic, and specular parameters using the same surface-finish recipe as pick-and-place. Wuji hands independently use a dark palette (black, charcoal, navy, brown, olive) and bounded surface-finish variation. This is material-parameter randomization, not arbitrary photographic texture replacement or unrestricted body recoloring. Effective material bindings must be checked, since a nominal randomization call may be overridden by imported mesh materials.
+
+The table's render position is varied by up to $\pm5$\,cm forward and $\pm10$\,cm sideways, rejecting placements that no longer support the object's initial location. The recorded robot and object trajectories remain fixed. Thus this particular table-XY augmentation is \emph{render-only}; it is not evidence that physics was re-executed at every shifted table placement. The 3\,cm lowering of the table/object and corresponding reference retargeting occurs earlier, before physical data collection. These operations have different meanings and should not be conflated.
+
+\subsection{Camera and image contract}
+The ego camera models the torso-mounted RealSense D435i using the user-supplied calibration specification. The source color frame is $640\times480$; KD uses a uniform bilinear resize to $320\times240$, preserving its $4{:}3$ aspect ratio. The resized intrinsic matrix is approximately
+\begin{equation}
+K=\begin{bmatrix}303.534&0&161.839\\0&303.787&120.481\\0&0&1\end{bmatrix}.
+\end{equation}
+The horizontal and vertical fields of view are $55.59^\circ$ and $43.11^\circ$. This is not the older wider-FOV, anisotropically resized rendering. The calibration file identifies the camera mount as a nominal estimate with remaining angular uncertainty, not an independently verified perfect extrinsic calibration.
+
+Once per episode, ego-camera translation is independently perturbed by $\pm1$\,cm along each torso-frame axis and orientation by $\pm5^\circ$ in roll, pitch, and yaw. Intrinsics stay fixed. With $R_0,t_0$ the nominal optical-to-torso transform,
+\begin{equation}
+R=R_z(\delta\psi)R_y(\delta\theta)R_x(\delta\varphi)R_0,
+\quad t=t_0+\delta t.
+\end{equation}
+The perturbation is frozen for an episode, so it represents mount variation rather than frame-to-frame sensor vibration. Per-episode camera metadata records the applied transform. A 5\,cm near clipping plane excludes the static camera shell at perturbed origins; this is a rendering choice that does not change physical geometry.
+
+The dataset records ego RGB, both auxiliary mono views, and both wrist views for inspection. The student uses only ego RGB. Synchronized videos, body state, gravity, applied actions, task labels, camera metadata, and outcome provenance are exported in LeRobot format. Recording extra views does not make the trained policy a multi-camera policy.
+
+\section{Visual Student Learning and Closed-Loop Control}
+\subsection{Inputs and outputs}
+The common sensed inputs are ego RGB, 29 body joint angles, and the three-dimensional projected gravity vector. Measured left- and right-hand joint angles are omitted. The KD recipe additionally conditions on recent applied SONIC values: one history row contains $29+3+64=96$ values, and the inspected network uses three history rows. This history describes the controller's recent state and command context; it is not a future reference or privileged object state. The N1.7 configuration uses ego RGB, body29 plus gravity3, and task text. We distinguish these model-specific conditioning choices rather than claiming identical input tensors for all architectures.
+
+Every student predicts action chunks of the same 104-dimensional applied-command space in Eq.~\ref{eq:dataaction}. Finger targets remain outputs even though measured finger angles are not inputs. Neither the reference trajectory nor simulator object pose is supplied to the deployed student. The task-conditioned GR00T interface may contain language, but the reported single-task trials do not measure language generalization.
+
+\subsection{Diffusion-family KD baseline}
+The inspected KD uses a pretrained DINOv3 visual encoder and a transformer action model. Ego images are converted to RGB, resized as above, scaled to $[0,1]$, and normalized with ImageNet channel means $(0.485,0.456,0.406)$ and standard deviations $(0.229,0.224,0.225)$. The $16\times16$ patch backbone yields a $20\times15$ image-patch grid at $320\times240$. The action model cross-attends to visual patch features and history embeddings; no crop is introduced to imitate a differently shaped presentation reel.
+
+The implemented training objective is a conditional velocity-prediction loss. For a demonstrated normalized action chunk $A$, Gaussian noise $\epsilon$, and interpolation time $u$, define $X_u=(1-u)\epsilon+uA$. The model minimizes
+\begin{equation}
+\mathcal L_{\mathrm{KD}}=\mathbb E\left[\|v_\theta(X_u,u\mid o_t)-(A-\epsilon)\|^2\right].
+\end{equation}
+Inference integrates the predicted velocity with ten Euler steps to produce a 50-step action chunk. This makes KD a diffusion-family generative-action baseline, related to but not numerically identical to the original DP formulation~\cite{dp,flow}. The run starts with fresh student/head and optimizer state while retaining its normal pretrained vision backbone. A saved 5k checkpoint is a verification milestone; the configured full KD training target is 500k iterations. The table below reports evaluated policies from the presentation, not proof that all runs reached their configured targets.
+
+\subsection{GR00T N1.7 ES and CR}
+We fine-tune the repository's N1.7 ES and CR variants on the same successful pick release, adapting their output embodiment to the 64 SONIC values and 40 hand targets. The recorded launch configuration retains a 40-step action horizon, in contrast to KD's 50 steps. It uses ego RGB and body29/gravity3 state without hand-angle observations. The experiment names ES and CR identify the actual model variants; the report does not infer an architectural advantage from their names or assume their pretraining and optimization budgets match KD.
+
+\subsection{Closed-loop execution}
+At evaluation, the student receives live rendered RGB and live state, predicts a chunk, and sends commands through the production action interface. SONIC converts the body token into dynamic body control while the hand drives execute finger targets. Actions change the physical scene, which generates the next observation. This is distinct from LatGen's replay-based rendering.
+
+The presentation describes student control after a 2\,s initial hold. The hold repeats the same initial latent token with physics active rather than teleporting the robot or applying zero motor targets. In an asynchronous implementation, the inference process and 50\,Hz controller advance separately, so command timestamps, chunk age, and handoff behavior must be logged. The slide-level results do not establish identical synchronization settings for every run; exact timing and starting-pose manifests are needed for a tightly controlled comparison. We use ``sim-to-sim'' to mean visual-policy closed-loop evaluation in the simulator, not evidence of transfer between different physics engines.
+
+\section{Experiments and Results}
+\subsection{Evidence and evaluation scope}
+The main quantitative results below are transcribed from the supplied class presentation~\cite{presentation}. The pick dataset count is also corroborated by its immutable release receipt. These evidence sources have different scope: aggregate presentation counts report student outcomes; generation receipts report teacher data yield; local evaluation artifacts describe individual diagnostic runs. We do not merge them into a single rate or replace one with a newer but differently configured diagnostic. In particular, the presentation does not supply a checkpoint hash, initialization manifest, or full per-episode scoring trace for each table cell. Appendix~\ref{app:evidence} records this limitation and the required follow-up for a publication-grade benchmark.
+
+\begin{table}[t]
+\centering\small
+\caption{\textbf{Presentation-reported closed-loop student results.} Entries are successes/trials (percentage). Unequal denominators are retained. ``Pending'' is an unreported result, not a zero.}
+\label{tab:results}
+\begin{tabular}{lccc}
+\toprule
+Task & DP/KD & N1.7 ES & N1.7 CR\\
+\midrule
+Pick & 15/20 & 17/20 & 13/30\\
+ & (75.0\%) & (85.0\%) & (43.3\%)\\
+Pick and place & Pending & Pending & Pending\\
+Open drawer & 11/20 & 8/20 & 6/20\\
+ & (55.0\%) & (40.0\%) & (30.0\%)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Teacher data yield}
+The pick teacher produces 8,966 successful episodes out of 9,600 attempts, a yield of 93.4\%. The attempts select distinct references uniformly without replacement before outcomes, and export only successful executions. This confirms that the teacher can supply a substantial visual training corpus within the reference distribution. It does not measure performance from arbitrary fresh starts: the release explicitly uses native reference starts. Appearance augmentation increases visual diversity without creating additional independent physical success trials. The counts therefore support a data-generation capability claim, not a 93.4\% student or hardware success claim.
+
+\subsection{Visual-policy performance}
+For pick, N1.7 ES has the highest reported point estimate at 85.0\%, followed by KD at 75.0\% and CR at 43.3\%. For drawer opening, KD has the highest point estimate at 55.0\%, followed by ES at 40.0\% and CR at 30.0\%. This reversal suggests that a model's relative performance may depend on the interaction, but it is not a causal conclusion about architecture: training budgets, checkpoints, and sampled conditions have not been established as matched.
+
+Figure~\ref{fig:results} shows the counts with marginal 95\% Wilson intervals. For pick, these intervals are approximately 53--89\% (KD), 64--95\% (ES), and 27--61\% (CR). For drawer they are 34--74\%, 22--61\%, and 15--52\%, respectively. The intervals communicate uncertainty from small counts under a binomial approximation; correlated trials or non-random selection can introduce additional uncertainty. We therefore avoid statistical-superiority claims and do not average tasks with missing values or unequal denominators into a headline score.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{figures/results.pdf}
+\caption{\textbf{Observed student success with sample uncertainty.} Bars reproduce Table~\ref{tab:results}; error bars are marginal 95\% Wilson intervals. Model/run differences are not controlled ablations. No pick-and-place bar is shown because those results are pending.}
+\label{fig:results}
+\end{figure}
+
+\subsection{Qualitative hardware deployment}
+The presentation shows two real-robot pick deployment examples on a G1 with Wuji hands (Fig.~\ref{fig:hardware}). The intended deployment interface uses the onboard ego camera and body state to drive the same SONIC and hand-control stack. These examples establish qualitative hardware integration in the project, but the supplied material does not include a complete trial log, denominator, or scoring trace. We therefore report hardware deployment qualitatively and do not infer a two-for-two rate or a general sim-to-real success percentage from two illustrations. The separate ForceMan manuscript's nine-task hardware results are not results of this dexterous class project.
+
+\begin{figure}[t]
+\centering\includegraphics[width=.88\columnwidth]{figures/hardware.pdf}
+\caption{\textbf{Real G1/Wuji deployment examples.} Two images extracted from the supplied presentation's hardware slide. They document the platform and pick setup. They are not a complete success/failure record and do not justify a quantitative hardware rate.}
+\label{fig:hardware}
+\end{figure}
+
+\subsection{What the project revealed}
+\paragraph{Semantic instructions need coordinate contracts.}
+Several reference revisions arose from disagreements about what should move: wrist translation versus orientation, world coordinates versus a hand-relative offset, or the robot's right versus a viewer's right. Explicit frames and invariants make agent-generated edits inspectable. The result is a reusable task program rather than a sequence of undocumented pose adjustments.
+
+\paragraph{Contact fidelity matters more than visual plausibility.}
+A hand can appear closed in a kinematic preview while missing the object in physics. The same is true for a drawer handle that moves in a reference while the simulated fingers slip. Object/articulation co-tracking and independent success checks expose this gap. Fixing contact geometry, hand-drive parity, and action semantics is a prerequisite to interpreting RL performance.
+
+\paragraph{The data interface is part of the method.}
+The student must imitate applied corrected commands, not an encoder's nominal token or measured finger positions. Body joint ordering, token timing, image resize, camera intrinsics, and the distinction between input and output fingers are all necessary for deployment parity. A high-quality teacher cannot compensate for mislabeled or misaligned supervision.
+
+\paragraph{Appearance variation must be effective.}
+The robot material recipe preserves body base colors while varying finish, and uses dark-only hand colors. Auditing actual material bindings is more informative than assuming that a randomizer executed correctly. Similarly, a presentation video may distort apparent aspect ratio even when model inputs are correct; the model-facing $320\times240$ ego image and its camera contract must be checked directly.
+
+\paragraph{Attention is a diagnostic, not an explanation by itself.}
+The project visualized attention over time to inspect how image patches enter action prediction. Such maps can reveal temporal changes and implementation failures, but do not by themselves prove that a policy understands the object or causally relies on a highlighted region. Attention should be paired with controlled image perturbations and behavioral tests; no quantitative causal-attention conclusion is claimed here.
+
+\section{Limitations and Future Work}
+\paragraph{Agent assistance versus autonomous generation.}
+The generator uses semantic knowledge, numerical tools, imported motions, and human feedback. We have not measured operator time or improvement over a scripted generator. A controlled comparison of manual, scripted, and agent-assisted construction should measure both revision effort and physical success before claiming a reduction in demonstration cost.
+
+\paragraph{Physical and reference distribution limits.}
+A teacher cannot guarantee success for unreachable grasps or inconsistent references. Native starts and render-only scene changes do not establish physical generalization. Fresh-pose testing should sample the original generator's distribution, preserve compatible physical states, and record applied poses; arbitrary jitter or recorded-start replay tests a different condition.
+
+\paragraph{Distillation and partial observability.}
+Success-only offline data omit failed recoveries and learner-induced states. The student also lacks measured finger input, which may increase ambiguity during occluded contact. Corrective teacher data, explicit recovery coverage, and controlled hand-state ablations are natural next steps. The present results do not establish which of these factors causes individual failures.
+
+\paragraph{Incomplete benchmark and hardware coverage.}
+Pick-and-place scores and a scored hardware trial set remain pending. A reproducible comparison should match checkpoint selection, seeds, timing, and scoring, then report repeated training seeds, fresh starts, task completion, and contact quality. General applicability beyond the demonstrated task set remains a hypothesis.
+
+\section{Conclusion}
+We presented an agent-assisted route from language-described manipulation to whole-body dexterous control. Paired robot--object references make task intent explicit, a physical residual teacher learns feasible execution through a frozen SONIC prior and Wuji finger commands, and successful executions become ego-visual training data. The project constructs three interaction tasks, reports closed-loop pick and drawer results for KD and GR00T N1.7 students, and demonstrates qualitative hardware integration. The central lesson is that reference programs can organize a reusable learning pipeline, provided kinematic intent, physical success, rendered observations, and applied actions remain distinct and verifiable.
+
+{\footnotesize
+\bibliographystyle{unsrt}
+\bibliography{references}}
+
+\clearpage
+\appendix
+\small
+\setlength{\parskip}{0pt}
+\section{Implementation and Reproducibility Details}
+\subsection{Inspected pick tracking reward}
+\label{app:reward}
+Table~\ref{tab:reward} records the weights and scales in the frozen pick source snapshot used for the verified yaw-$90^\circ$ data release. The implementation names non-hand joint groups ``arm'', but the environment's joint mapping includes all 29 body joints. Joint errors are means of squared error within a group; spatial errors are squared norms. Rotation errors use the shortest quaternion rotation vector. Hand-position credit averages individual-joint kernels. We do not transfer these numeric values to drawer without checking that task's frozen configuration.
+
+\begin{table}[h]
+\centering\small
+\caption{Pick Cauchy tracking terms, Eq.~\ref{eq:reward}.}
+\label{tab:reward}
+\begin{tabular}{lrrl}
+\toprule Term & $w_j$ & $\sigma_j$ & Scale units\\\midrule
+Body position & .10 & .15 & rad\\
+Hand position & .20 & .25 & rad\\
+Body velocity & .05 & 1.00 & rad/s\\
+Hand velocity & .05 & 2.00 & rad/s\\
+Object position & .30 & .04 & m\\
+Object orientation & .10 & .25 & rad\\
+Object linear velocity & .075 & .20 & m/s\\
+Object angular velocity & .025 & .80 & rad/s\\
+Palm position & .07 & .04 & m\\
+Palm orientation & .03 & .25 & rad\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Appearance ranges in the inspected pick release}
+Body roughness, metallic, and specular are each sampled uniformly in $[0,0.8]$, with source diffuse colors preserved. Hand roughness is in $[0.35,0.85]$, metallic in $[0,0.15]$, and specular in $[0,0.35]$. Each hand selects one dark color family, multiplies its sRGB base color by a factor in $[0.75,1.25]$, and converts to linear color before material authoring; the largest sRGB channel is bounded by 0.18. The same material is shared across a hand's palm and finger links.
+
+Scene materials are selected from the configured material pool for the table, object, and floor. The renderer samples dome intensity in $[350,900]$ and sun intensity in $[500,1500]$ in renderer units, light-color channels in $[0.8,1.0]$, and wall-color channels in $[0.35,0.9]$. These are rendering parameters, not measured illumination in the physical lab. They are sampled before inspecting outcomes and kept fixed within an episode. The camera uses the separate fixed-per-episode transform distribution described in the main text.
+
+\subsection{Nominal optical-to-torso transform}
+The calibration file used by the inspected pick rendering gives the camera center in \texttt{torso\_link} as
+$$t_0=(0.0576235,0.01753,0.41987)\,\mathrm{m}.$$
+With OpenCV optical axes ($+x$ right, $+y$ down, $+z$ forward),
+\begin{equation}
+R_{\mathrm{torso}\leftarrow\mathrm{optical}}\simeq
+\begin{bmatrix}
+0&-0.7384553&0.6743024\\
+-1&0&0\\
+0&-0.6743024&-0.7384553
+\end{bmatrix}.
+\end{equation}
+Its viewing direction is pitched down by approximately $47.6^\circ$. The supplied file explicitly calls this a nominal estimate, with roughly $3$--$5^\circ$ uncertainty, rather than the output of a validated extrinsic optimization. The episode perturbation is composed in torso coordinates on the left of this nominal rotation. Optical and USD camera-axis conversions must not be interchanged.
+
+\subsection{Student action and observation bookkeeping}
+The action order is SONIC64, left-hand20, right-hand20. Joint names and permutations are tied to the dataset schema and controller adapter, rather than inferred from simulator traversal order. KD uses three 96-dimensional history rows; the recent SONIC64 history is a known applied command, not an additional measurement. Hand target outputs are absolute commands after teacher correction and limiting. A zero-valued placeholder goal embedding in the inspected KD is not privileged object-goal conditioning.
+
+The inspected KD implementation has a DINOv3 ViT-B/16 encoder and a six-block, 768-wide, 12-head action transformer. It predicts a $50\times104$ action chunk and samples with ten Euler steps. The yaw-$90^\circ$ pick launch uses eight GPUs with batch 32 per GPU and a 500k-step target. N1.7 uses a 40-step horizon; the recorded launch uses eight GPUs, per-device batch 16, accumulation 8 (global batch 1,024), learning rate $3\times10^{-5}$, and a 40k-step target. These configuration facts do not establish which checkpoint produced each presentation result.
+
+\section{Evidence Boundaries and Author Follow-Up}
+\label{app:evidence}
+The editable report includes machine-readable result counts and figure provenance. The main result table comes from slide 11 of \emph{VLA class presentation}; the hardware images come from slide 13. The accompanying ForceMan manuscript supplies conceptual context, not additional dexterous results. Images of references and rendered scenes are labeled as such, and no generated illustration is presented as experimental evidence.
+
+The verified pick release identifier begins \texttt{910a03bb5fee}; it contains 8,966 successful episodes and 6,285,166 frames. Its teacher checkpoint 6999 corresponds to 7,000 cumulative completed updates, with the final 1,000 adapting to the new yaw-range bundle; ``6999'' is a zero-based save index, not the update count. The small teacher video uses this checkpoint and three native-start reference cases. It is independent of the presentation's visual-policy table.
+
+Before a publication submission, the following items should be completed:
+\begin{enumerate}
+\item Link each reported student table cell to its checkpoint, dataset release, seed list, initial-pose sampler, hold duration, inference mode, and success-contract hash.
+\item Add quantitative pick-and-place results, or retain its status as a demonstrated task construction without a scored visual-policy evaluation.
+\item Add a hardware trial manifest with task, checkpoint, calibration, conditions, successes, failures, and total attempts. Two presentation images alone cannot supply this statistic.
+\item Verify whether every reported result uses the same initialization and appearance distribution. Historical recorded-start or fixed-appearance diagnostics must remain separate from fresh-pose randomized evaluation.
+\item Record task-specific tool provenance and human revision effort before making claims about autonomous generation or reduced labor.
+\end{enumerate}
 \end{document}

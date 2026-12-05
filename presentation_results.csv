@@ -1,0 +1,7 @@
+task,student,successes,trials,fraction,wilson95_low,wilson95_high,source
+Pick,DP/KD,15,20,0.75,0.531299122381256,0.8881382985923343,"VLA class presentation.pdf, slide 11"
+Pick,N1.7 ES,17,20,0.85,0.6395811352592431,0.9476312541037835,"VLA class presentation.pdf, slide 11"
+Pick,N1.7 CR,13,30,0.43333333333333335,0.2737748557646652,0.6080269299918639,"VLA class presentation.pdf, slide 11"
+Drawer,DP/KD,11,20,0.55,0.34208534245034233,0.7418021417443759,"VLA class presentation.pdf, slide 11"
+Drawer,N1.7 ES,8,20,0.4,0.21880653237281705,0.6134184992377469,"VLA class presentation.pdf, slide 11"
+Drawer,N1.7 CR,6,20,0.3,0.1454772448676043,0.5189728183535235,"VLA class presentation.pdf, slide 11"

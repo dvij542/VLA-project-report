@@ -1,0 +1,135 @@
+{
+  "created": "2026-12-05",
+  "attachments": [
+    {
+      "filename": "_RSS_2027__ForceMan _11_.pdf",
+      "sha256": "2a4e18b8be1e5b44024f2b9eeb3cfd605a2e8731a17d262a782d04653483c35e",
+      "role": "Related manuscript; conceptual context only"
+    },
+    {
+      "filename": "VLA class presentation.pdf",
+      "sha256": "6fedccd97b9b268799b77f2f8572c71e1b201d6a725e295a2254efc3371a7da3",
+      "role": "Main student outcomes and project imagery"
+    },
+    {
+      "filename": "image _1_.png",
+      "sha256": "526b65f664279457fcb10dd7a1cb0535bbc05857c9bfcc0ca3dfc2b67906ba05",
+      "role": "Class requirement: one-page extended abstract; conference-length guideline, no hard length limit"
+    }
+  ],
+  "inspected_sources": [
+    {
+      "repository_relative_path": "outputs/g1_wuji_ref10k_yaw90_latgen9600_20261127/final_verification.json",
+      "sha256": "89b3acb1258c1235362ada24a9cfd110f5083856364e065c813c99052d30fad7"
+    },
+    {
+      "repository_relative_path": "outputs/g1_wuji_ref10k_yaw90_latgen9600_20261127/dataset_release.json",
+      "sha256": "910a03bb5feeda861a490fd47ad63d2c947faa9d06dcf7e6aa3e538ae0c95f55"
+    },
+    {
+      "repository_relative_path": "outputs/g1_wuji_ref10k_yaw90_latgen9600_20261127/native_source/control.py",
+      "sha256": "895bca2b99613ae6d774e351290bc2b4f0e3a93befdda6159657683e4f231e6d"
+    },
+    {
+      "repository_relative_path": "outputs/g1_wuji_ref10k_yaw90_latgen9600_20261127/native_source/env.py",
+      "sha256": "5012b85a0a1cbc4f76d3eeff0496845b1ded71c97dc93a2f19ebf2c7a4291af4"
+    },
+    {
+      "repository_relative_path": "outputs/g1_wuji_ref10k_yaw90_latgen9600_20261127/native_source/tracking_math.py",
+      "sha256": "f1caf6a06d7a0c4ac3d6da36c9088f65e52b743b6b53bab0b6426a5fbc46c8b9"
+    },
+    {
+      "repository_relative_path": "outputs/g1_wuji_ref10k_yaw90_latgen9600_20261127/native_source/success_contract.json",
+      "sha256": "10590b6137052502e80da1ccdc92fc910bba9b7fdc525edc3315d2ef91d86a5e"
+    },
+    {
+      "repository_relative_path": "outputs/g1_wuji_ref10k_yaw90_latgen9600_20261127/native_source/restore_robot_materials.py",
+      "sha256": "499fc4e1393a0c08e137416f52e8afbd85927ade82c00cc13d77e7b09c6dd373"
+    },
+    {
+      "repository_relative_path": "outputs/g1_wuji_ref10k_yaw90_latgen9600_20261127/native_source/camera_randomization.py",
+      "sha256": "113e4daa606ec661728d8efe2946d6b827e7446cf4e85a05a7d56a6ef8f917c4"
+    },
+    {
+      "repository_relative_path": "outputs/g1_wuji_ref10k_yaw90_latgen9600_20261127/native_source/camera_spec_current.json",
+      "sha256": "ed7bb27d385124fb8299bbe9f81afdc177a4255ff4f9ae78548766aeeb9052e4"
+    },
+    {
+      "repository_relative_path": "outputs/g1_wuji_ref10k_yaw90_latgen9600_20261127/native_source/render_parallel.py",
+      "sha256": "ff0f53f9835f481ee5ed34cc2248b62a9a77c77905690911e5e36fd8521c3491"
+    },
+    {
+      "repository_relative_path": "outputs/g1_wuji_ref10k_yaw90_kd_launch/README.md",
+      "sha256": "dfe25470d3a98c09c3b90b0b9991235ac0542a9e15c633942bdc6b0984fc1090"
+    },
+    {
+      "repository_relative_path": "outputs/g1_wuji_ref10k_yaw90_n17_launch/run_record.md",
+      "sha256": "de136d08e048836d224b45b0186011299cacbcf813f11f0f1a020d8530e4aeea"
+    },
+    {
+      "repository_relative_path": "groot/rl/scripts/sim2sim/wuji/model.py",
+      "sha256": "8aa197b2f1c7edb7db8482ec620e310ac208cc910cef2fe56fdb8536c017c560"
+    },
+    {
+      "repository_relative_path": "outputs/g1_wuji_pick_kd100k_attention_20261202/analyze.py",
+      "sha256": "1dca12b4a4824078e80d9b7694f3241f26de670901ca87e23f611375d174752a"
+    },
+    {
+      "repository_relative_path": "outputs/g1_wuji_pick_rl6999_reference_eval3_20261202/verification.json",
+      "sha256": "470b94c5c9b729e1a63a025e44d6a7c67906bbb0de25f4a42ba7f149edd81ea3"
+    }
+  ],
+  "presentation_counts": {
+    "pick": {
+      "KD": [
+        15,
+        20
+      ],
+      "N1.7 ES": [
+        17,
+        20
+      ],
+      "N1.7 CR": [
+        13,
+        30
+      ]
+    },
+    "drawer": {
+      "KD": [
+        11,
+        20
+      ],
+      "N1.7 ES": [
+        8,
+        20
+      ],
+      "N1.7 CR": [
+        6,
+        20
+      ]
+    },
+    "pick_and_place": null,
+    "hardware_quantitative": null
+  },
+  "pick_release": {
+    "attempts": 9600,
+    "successes": 8966,
+    "failures": 634,
+    "frames": 6285166,
+    "seeds": 600,
+    "release_sha256": "910a03bb5feeda861a490fd47ad63d2c947faa9d06dcf7e6aa3e538ae0c95f55",
+    "teacher_sha256": "955b058dec770c81db84d973359fbb4a14d4ab08e7087b6f27c94d218eaa5be3",
+    "reference_sha256": "bb25d42efb331cf3bc911323d2b62a45d9c4328756e64eb5ea1da037b42014f9"
+  },
+  "claim_limits": [
+    "No first-ever whole-body dexterous claim",
+    "No numerical hardware success rate",
+    "No fabricated pick-and-place rate",
+    "Slide-level student counts not independently mapped to all checkpoint/seed/scoring manifests",
+    "Native-start data yield not fresh-pose generalization",
+    "KD uses flow matching, not exact canonical DDPM Diffusion Policy",
+    "Task-independent interface does not imply identical audited reward coefficients across every task",
+    "Prior ForceMan nine-task results not imported",
+    "No new simulations/training or exhaustive corpus audits in this report task"
+  ]
+}

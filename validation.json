@@ -14,8 +14,8 @@
     "All seven PNG exports have 600-DPI metadata; all embedded report image pixels match selected source files exactly"
   ],
   "scope": "Typesetting, source provenance, presentation and author-supplied result transcription, and inspected implementation contracts; not a new evaluation or independent validation of each reported outcome",
-  "pdf_sha256": "2fd9ba5c7761dedd2ff20ce9920c3f61f81e26f41fc142573f1fd8a34501da06",
-  "tex_sha256": "17657e7db5554eb5943786024def998df5e3059fa8fc098b42090042b6d4c141",
+  "pdf_sha256": "42e3a9a1edded3884f8bc8362fa54a07349e76be7adf83f1c19591d9b326622e",
+  "tex_sha256": "562f6ba989d8894cbdc85bf34acc16ef6d53b513fa08518f230bdc84776574a2",
   "author_supplied_pick_and_place_counts_checked": true,
   "result_rows": 9,
   "keyframe_clips": 5,

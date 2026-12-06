@@ -1,6 +1,6 @@
 # VLA project report
 
-**From Language to Dexterous Humanoid Manipulation: Agent-Generated References, Physical Teachers, and Visual Students**
+**Agent-Generated Interaction References for Whole-Body Dexterous Humanoid Manipulation**
 
 Dvij Kalaria and Zi Wang
 

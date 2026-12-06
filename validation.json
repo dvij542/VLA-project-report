@@ -9,13 +9,13 @@
   "presentation_result_counts_checked": true,
   "pick_generation_count_identity_checked": true,
   "visual_checks": [
-    "Rebuilt report pages 5, 7 and 10: figures 2, 3 and 6, layout, labels, aspect ratios, and captions",
+    "Rebuilt 8-page report: figures 2, 3, 4 and 5, layout, labels, aspect ratios, and captions",
     "Native original-video and presentation-frame comparison for pick keyframes",
     "All seven PNG exports have 600-DPI metadata; all embedded report image pixels match selected source files exactly"
   ],
   "scope": "Typesetting, source provenance, presentation and author-supplied result transcription, and inspected implementation contracts; not a new evaluation or independent validation of each reported outcome",
-  "pdf_sha256": "2132ece7a4984d64331905e13faefc624f63a5640a021a4cbb423b86f44cd804",
-  "tex_sha256": "95381b9605bd2191522169b938485981ee01f6276922987a5838e837417f735b",
+  "pdf_sha256": "419b6b1d91a44ea13301d323a6f82d1439926b5f851d3e342cf7bde3aec2175c",
+  "tex_sha256": "17657e7db5554eb5943786024def998df5e3059fa8fc098b42090042b6d4c141",
   "author_supplied_pick_and_place_counts_checked": true,
   "result_rows": 9,
   "keyframe_clips": 5,

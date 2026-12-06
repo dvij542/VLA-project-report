@@ -2,23 +2,26 @@
   "passed": true,
   "page_count": 13,
   "extended_abstract_page_count": 1,
-  "figure_count": 6,
+  "figure_count": 7,
   "resolved_citations": 14,
   "overfull_boxes": 0,
   "undefined_references": 0,
   "presentation_result_counts_checked": true,
   "pick_generation_count_identity_checked": true,
   "visual_checks": [
-    "Five 12-frame contact sheets for temporal selection",
-    "Task and hardware filmstrip figures",
-    "Final report pages10 and11: key-frame figures, captions, and layout"
+    "Early-time appearance contact sheet for two existing presentation clips",
+    "Eight-panel visual-randomization figure",
+    "Current report page8: randomization figure and caption; previous key-frame figures retained"
   ],
   "scope": "Typesetting, source provenance, presentation and author-supplied result transcription, and inspected implementation contracts; not a new evaluation or independent validation of each reported outcome",
-  "pdf_sha256": "94a04e554b4ab3943becfeed896c10e7a2da715395de2a9a0ab48390aa5535ae",
-  "tex_sha256": "7cc445bcd672ee0020d1da39b402fac6109c57b11f513ca5afb79b1cba4886fe",
+  "pdf_sha256": "250c1b5bc4f8d44a3797549f6a5d448434185af1cb2d8b3b70b13c1860bb57fc",
+  "tex_sha256": "d31c6a3aa337dc397626987cb98d11c66014533e5ac2492bac81fb9d0c15ffa7",
   "author_supplied_pick_and_place_counts_checked": true,
   "result_rows": 9,
   "keyframe_clips": 5,
   "keyframes": 20,
-  "playback_copies_verified": 5
+  "playback_copies_verified": 5,
+  "randomization_frames": 8,
+  "randomization_clips": 2,
+  "randomization_frames_pixel_exact": true
 }

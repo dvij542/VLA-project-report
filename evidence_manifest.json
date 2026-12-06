@@ -160,5 +160,12 @@
     "frames": 20,
     "scope": "Slide 9 clips are randomized-rendering replays, not identified visual-student evaluation episodes. Slide 13 clips are qualitative hardware trials.",
     "selection": "Four chronological key frames per clip, chosen after viewing a 12-frame contact sheet. No new simulation or synthetic image content."
+  },
+  "visual_randomization_evidence": {
+    "manifest": "randomization_manifest.json",
+    "clips": 2,
+    "frames": 8,
+    "selection": "Four visually distinct appearance examples per task, chosen from the first two seconds of each supplied replay. Nearby playback times, not identical-state counterfactual renders.",
+    "scope": "Randomized dataset replays. No new simulation, recoloring, warping, or synthetic image content. Third-person views do not measure ego-camera extrinsic perturbations."
   }
 }

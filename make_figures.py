@@ -120,7 +120,25 @@ save(fig,'results')
 filmstrip(['hardware_trial1', 'hardware_trial2'],
           ['Hardware trial 1', 'Hardware trial 2'], (10, 9.0), 'hardware')
 
+# Appearance examples from nearby early playback times in the slide 9 reels.
+randomization = json.loads((ROOT/'randomization_manifest.json').read_text())
+fig, axes = plt.subplots(2, 4, figsize=(12, 4.2))
+for row, clip in enumerate(randomization['clips']):
+    for col, frame in enumerate(clip['frames']):
+        ax = axes[row, col]
+        ax.imshow(Image.open(ROOT/frame['path']))
+        ax.set_xticks([]); ax.set_yticks([])
+        ax.set_title(f"Variant {col + 1}  |  t = {frame['time_seconds']:.2f} s",
+                     fontsize=11, color=DARK, pad=6)
+        for spine in ax.spines.values():
+            spine.set_edgecolor('#d6dde3'); spine.set_linewidth(.7)
+        if col == 0:
+            ax.set_ylabel(clip['title'], fontsize=12, weight='bold', color=DARK, labelpad=12)
+fig.subplots_adjust(left=.085, right=.995, bottom=.025, top=.94, wspace=.045, hspace=.25)
+save(fig, 'visual_randomization')
+
 provenance={
+ 'visual_randomization':'Eight unmodified frames from slide9 pick-and-place and drawer GIFs in the supplied PPTX. Four appearance examples per task from nearby early playback times. Exact members, frame indices, timestamps, and hashes in randomization_manifest.json. Not same-state counterfactual renders or camera-calibration evidence.',
  'pipeline':'Original vector schematic of inspected project control/data interfaces; not experimental imagery.',
  'tasks':'Four chronological key frames for each of three embedded slide9 animations in the supplied PPTX; original aspect ratios and exact GIF timestamps preserved. Randomized replays, not identified visual-student evaluation episodes. See keyframe_manifest.json.',
  'references':'Supplied VLA class presentation, slide 6, two unaltered embedded images.',
@@ -128,4 +146,4 @@ provenance={
  'results':'Pick/drawer: supplied VLA class presentation slide11. Pick and place: author-supplied counts KD10/20, ES13/20, CR9/20. Wilson95 marginal intervals computed from reported counts.',
  'hardware':'Four chronological key frames from each of two real-robot animations embedded in slide13 of the supplied PPTX. Original portrait frames and GIF timestamps preserved. No numerical hardware success claim. See keyframe_manifest.json.'}
 (ROOT/'figure_provenance.json').write_text(json.dumps(provenance,indent=2)+'\n')
-print('Generated six figure sets and source-backed result CSV.')
+print('Generated seven figure sets and source-backed result CSV.')

@@ -1,0 +1,84 @@
+{
+  "source": "VLA class presentation.pptx",
+  "source_sha256": "a8871bcc2d6b0159e931893b5d75d95e28e27f4702aed97d1631022aa143ccbd",
+  "slide": 9,
+  "selection": "Four visually distinct appearance examples per task, chosen from the first two seconds of each supplied replay. Nearby playback times, not identical-state counterfactual renders.",
+  "scope": "Randomized dataset replays. No new simulation, recoloring, warping, or synthetic image content. Third-person views do not measure ego-camera extrinsic perturbations.",
+  "time_convention": "Elapsed frame-start time from embedded GIF delays; zero-based frame indices.",
+  "clips": [
+    {
+      "name": "pick_and_place",
+      "title": "Pick and place",
+      "pptx_member": "ppt/media/image6.gif",
+      "source_sha256": "7b509a9e9ef84c6ff802e9362c3bcdba51e851e983aa98dda3f2cd85e7b062bd",
+      "dimensions": [
+        640,
+        360
+      ],
+      "frame_count": 151,
+      "frames": [
+        {
+          "frame_index": 0,
+          "time_seconds": 0.0,
+          "path": "source_assets/randomization/pick_and_place_0000.png",
+          "sha256": "78a9446ae38dbcabec392112bcb0dd784aca19be4373a5795cacaf0da2d43f58"
+        },
+        {
+          "frame_index": 5,
+          "time_seconds": 0.5,
+          "path": "source_assets/randomization/pick_and_place_0005.png",
+          "sha256": "b9904284ae53d3ebf54f0feedd244c125ca8f38401b3c0c21356fb2c86f9dcca"
+        },
+        {
+          "frame_index": 15,
+          "time_seconds": 1.5,
+          "path": "source_assets/randomization/pick_and_place_0015.png",
+          "sha256": "18dcc839be9f56f6a62214391ad27da423e2ac5825105fcb3d3b152669f70e93"
+        },
+        {
+          "frame_index": 20,
+          "time_seconds": 2.0,
+          "path": "source_assets/randomization/pick_and_place_0020.png",
+          "sha256": "545a065815a210778f91eda03cbd8f79b5a5a252f7518e634d4aeaaa2c8bbd8a"
+        }
+      ]
+    },
+    {
+      "name": "drawer",
+      "title": "Open drawer",
+      "pptx_member": "ppt/media/image5.gif",
+      "source_sha256": "470be4d2a177e93b879217416a46c785697a5611a6d16181d2ddd787376da1e5",
+      "dimensions": [
+        640,
+        360
+      ],
+      "frame_count": 78,
+      "frames": [
+        {
+          "frame_index": 0,
+          "time_seconds": 0.0,
+          "path": "source_assets/randomization/drawer_0000.png",
+          "sha256": "e5ee40f6c1855ba4c18fc65bb345ab63a3adb6c81740fcb8c18356a6d36a7fc7"
+        },
+        {
+          "frame_index": 5,
+          "time_seconds": 0.5,
+          "path": "source_assets/randomization/drawer_0005.png",
+          "sha256": "478362cfebf7c8da4c0f88789cec3508f296623554d6fcd8860b17348b326b1a"
+        },
+        {
+          "frame_index": 10,
+          "time_seconds": 1.0,
+          "path": "source_assets/randomization/drawer_0010.png",
+          "sha256": "b0d8e10e3aa2e177b55fda814bc18567c8ec9652b3c3771a5e7bb9038186aafe"
+        },
+        {
+          "frame_index": 20,
+          "time_seconds": 2.0,
+          "path": "source_assets/randomization/drawer_0020.png",
+          "sha256": "2c496090b5e18d423150988e75fd9e357c63d209ea97ed2673311c87d62374c8"
+        }
+      ]
+    }
+  ]
+}

@@ -30,7 +30,7 @@ Both commands produce `main.pdf`. The checked-in `report.pdf` is the validated r
 
 ## Reproduce the figures
 
-Prebuilt PDF and PNG figures are in `figures/`; their source images are in `source_assets/`. Task and hardware figures use four timestamped key frames per clip from the supplied PowerPoint; `keyframe_manifest.json` records the exact source members, frame indices, timestamps, and hashes. The success-rate chart remains quantitative and separate.
+Prebuilt PDF and PNG figures are in `figures/`; their source images are in `source_assets/`. Task and hardware figures use four timestamped key frames per clip from the supplied PowerPoint; `keyframe_manifest.json` records the exact source members, frame indices, timestamps, and hashes. The success-rate chart remains quantitative and separate. A dedicated eight-panel visual-randomization figure compares early pick-and-place and drawer replay frames; `randomization_manifest.json` records its provenance.
 
 ```bash
 python -m pip install matplotlib numpy Pillow
@@ -47,6 +47,7 @@ To re-extract the exact key frames from the original attachment:
 
 ```bash
 python extract_presentation_keyframes.py "VLA class presentation.pptx" --media-dir /tmp/vla-presentation-media --videos
+python extract_randomization_frames.py "VLA class presentation.pptx"
 python make_figures.py
 ```
 

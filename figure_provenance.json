@@ -1,4 +1,5 @@
 {
+  "visual_randomization": "Eight unmodified frames from slide9 pick-and-place and drawer GIFs in the supplied PPTX. Four appearance examples per task from nearby early playback times. Exact members, frame indices, timestamps, and hashes in randomization_manifest.json. Not same-state counterfactual renders or camera-calibration evidence.",
   "pipeline": "Original vector schematic of inspected project control/data interfaces; not experimental imagery.",
   "tasks": "Four chronological key frames for each of three embedded slide9 animations in the supplied PPTX; original aspect ratios and exact GIF timestamps preserved. Randomized replays, not identified visual-student evaluation episodes. See keyframe_manifest.json.",
   "references": "Supplied VLA class presentation, slide 6, two unaltered embedded images.",

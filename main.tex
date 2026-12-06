@@ -255,6 +255,14 @@ The current pick recipe randomizes table, object, and floor materials; wall colo
 
 The table's render position is varied by up to $\pm5$\,cm forward and $\pm10$\,cm sideways, rejecting placements that no longer support the object's initial location. The recorded robot and object trajectories remain fixed. Thus this particular table-XY augmentation is \emph{render-only}; it is not evidence that physics was re-executed at every shifted table placement. The 3\,cm lowering of the table/object and corresponding reference retargeting occurs earlier, before physical data collection. These operations have different meanings and should not be conflated.
 
+Figure~\ref{fig:visual_randomization} illustrates appearance diversity using the presentation's existing randomized replays. Samples near the start of the pick-and-place and drawer sequences show changes in surface materials, object/cabinet colors, floors, and walls while retaining the task geometry. These examples make the visual augmentation visible; they are not additional physical trials.
+
+\begin{figure*}[!t]
+\centering\includegraphics[width=\textwidth]{figures/visual_randomization.pdf}
+\caption{\textbf{Visual randomization in the rendered demonstrations.} Four appearance variants for pick-and-place (top) and drawer opening (bottom), extracted without recoloring or geometric alteration from slide 9's embedded animations. Table/cabinet surfaces, object colors, floors, and walls vary across the panels. Samples come from nearby playback times within the first 2\,s of each clip, not identical-state re-renders. The third-person views illustrate scene appearance; ego-camera perturbation ranges are specified separately in the text.}
+\label{fig:visual_randomization}
+\end{figure*}
+
 \subsection{Camera and image contract}
 The ego camera models the torso-mounted RealSense D435i using the user-supplied calibration specification. The source color frame is $640\times480$; KD uses a uniform bilinear resize to $320\times240$, preserving its $4{:}3$ aspect ratio. The resized intrinsic matrix is approximately
 \begin{equation}

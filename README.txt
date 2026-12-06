@@ -5,7 +5,7 @@ Prepared December 5, 2026
 CONTENTS
 main.tex              Editable report; first page is the required extended abstract
 references.bib        References, including the supplied prior manuscript and slides
-figures/              Six PDF and PNG figure sets
+figures/              Seven PDF and PNG figure sets
 source_assets/        Only the project image assets used to reproduce figures
 make_figures.py       Deterministic figure and Wilson-interval generation
 presentation_results.csv  Presentation and author-supplied counts, preserving denominators
@@ -26,7 +26,10 @@ Python dependencies: matplotlib, numpy, Pillow
 Run: python make_figures.py
 All image inputs needed by this script are included. Task and hardware figures
 use four timestamped key frames per clip; see keyframe_manifest.json and
-extract_presentation_keyframes.py. Full-duration MP4 copies are in media/. Figures preserve image
+extract_presentation_keyframes.py. The visual-randomization figure adds eight
+frames from nearby early replay times, recorded in randomization_manifest.json
+and regenerated with extract_randomization_frames.py. Full-duration MP4 copies
+are in media/. Figures preserve image
 aspect ratios. No new simulation or generated experimental imagery is involved.
 
 AUTHOR ITEMS TO COMPLETE

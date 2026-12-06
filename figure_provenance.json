@@ -1,6 +1,6 @@
 {
   "visual_randomization": "Eight unmodified frames from slide9 pick-and-place and drawer GIFs in the supplied PPTX. Four appearance examples per task from nearby early playback times. Exact members, frame indices, timestamps, and hashes in randomization_manifest.json. Not same-state counterfactual renders or camera-calibration evidence.",
-  "pipeline": "Vector schematic of the four pipeline stages built by make_pipeline.py from abstract blocks only; no photographs or rendered frames.",
+  "pipeline": "Vector schematic of the four pipeline stages built by make_pipeline.py from abstract blocks; the visual-randomization card embeds three unmodified pick-and-place frames from source_assets/randomization (also used in the visual-randomization figure).",
   "tasks": "Four chronological key frames for each of three slide9 animations. Pick uses matched 1280x720 frames recovered from the original video (high_resolution_sources.json); other rows retain native 640x360 presentation frames. Timestamps follow the presentation playback clock; native-video alignment is documented. Original aspect ratios preserved. See keyframe_manifest.json.",
   "references": "Supplied VLA class presentation, slide 6, two unaltered embedded images.",
   "physical_teacher": "Existing RL6999 evaluation, episode00, third_person frames0000/0350/0700; no new rollout.",

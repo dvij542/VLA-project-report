@@ -7,11 +7,13 @@
 
     uv run make_pipeline.py
 
-The figure is a schematic made only of abstract blocks: no photographs or
-rendered frames. Text stays editable in figures/pipeline.svg.
+The figure is a schematic of abstract blocks; the only images are three
+rendered appearance samples in the visual-randomization card (the same frames
+as Figure 5). Text stays editable in figures/pipeline.svg.
 """
 from __future__ import annotations
 
+import base64
 import html
 from pathlib import Path
 
@@ -164,12 +166,16 @@ arrow([(900, 180), (900, 212)])
 text(912, 202, "replay states", size=SMALL, fill=MUTED, anchor="start")
 rect(770, 214, 260, 134)
 text(900, 242, "Visual randomization", size=LABEL, weight=700)
-for j, (fill, stroke) in enumerate(((NEUTRAL, BORDER), (ACCENT_FILL, ACCENT), ("#E3E8EE", BORDER))):
-    rect(786 + j * 80, 256, 68, 44, fill=fill, stroke=stroke, r=5, sw=1.6)
-    parts.append(f'<circle cx="{806 + j * 80}" cy="270" r="6" fill="{stroke}"/>')
+# Three appearance samples of the same scene, taken from the Figure 5 frames.
+for j, frame in enumerate(("pick_and_place_0005", "pick_and_place_0015", "pick_and_place_0020")):
+    x = 782 + j * 82
+    data = base64.b64encode((ROOT / "source_assets/randomization" / f"{frame}.png").read_bytes()).decode()
     parts.append(
-        f'<path d="M {790 + j * 80},296 l 20,-16 l 14,10 l 12,-8 l 14,14 z" fill="{stroke}" opacity="0.75"/>'
+        f'<clipPath id="tile{j}"><rect x="{x}" y="256" width="78" height="44" rx="5"/></clipPath>'
+        f'<image x="{x}" y="256" width="78" height="44" preserveAspectRatio="xMidYMid slice" '
+        f'clip-path="url(#tile{j})" href="data:image/png;base64,{data}"/>'
     )
+    rect(x, 256, 78, 44, fill="none", r=5, sw=1.6)
 text(900, 330, "materials · lighting · camera", size=SMALL, fill=MUTED)
 arrow([(900, 348), (900, 380)])
 text(912, 370, "export", size=SMALL, fill=MUTED, anchor="start")

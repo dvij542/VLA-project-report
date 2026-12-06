@@ -1,0 +1,61 @@
+{
+  "source_video": "/home/dkalaria/gr00t/outputs/g1_wuji_pick_texture_showcase_20261202/g1_wuji_pick_texture_variations_20s.mp4",
+  "source_sha256": "a8e76dbae7cc3f5e31b69de0956151b9c1b222f1d473c9e52a9652f340171a8a",
+  "source_metadata": {
+    "width": 1280,
+    "height": 720,
+    "r_frame_rate": "25/1",
+    "nb_frames": "500"
+  },
+  "method": "Recover native 1280x720 frames from the original pick showcase underlying slide 9. Match each existing GIF key frame within two original-video frames of its timestamp by RGB mean absolute error after downsampling for comparison only. Saved images are untouched native decoded frames. No generated detail, new simulation, or changed outcome selection.",
+  "overrides": {
+    "source_assets/keyframes/pick_0000.png": {
+      "path": "source_assets/high_resolution/pick_0000.png",
+      "sha256": "a7237b6b563d12c2cd104bbb80bca4d007802b76167535b34c278255f6a9b3a5",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "original_video_frame_index": 1,
+      "original_video_time_seconds": 0.04,
+      "presentation_time_seconds": 0.0,
+      "comparison_rgb_mae_0_255": 3.0022614002227783
+    },
+    "source_assets/keyframes/pick_0040.png": {
+      "path": "source_assets/high_resolution/pick_0040.png",
+      "sha256": "7da106438f422633f04a9fb41f80ef031b47b834052f1c0aba3f49bd66117a2b",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "original_video_frame_index": 84,
+      "original_video_time_seconds": 3.36,
+      "presentation_time_seconds": 3.33,
+      "comparison_rgb_mae_0_255": 3.005760908126831
+    },
+    "source_assets/keyframes/pick_0070.png": {
+      "path": "source_assets/high_resolution/pick_0070.png",
+      "sha256": "05ab00551ae9503d852a6050d46f83f33a1462588ea21a585fda8644e4f31f0d",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "original_video_frame_index": 146,
+      "original_video_time_seconds": 5.84,
+      "presentation_time_seconds": 5.83,
+      "comparison_rgb_mae_0_255": 1.9779080152511597
+    },
+    "source_assets/keyframes/pick_0110.png": {
+      "path": "source_assets/high_resolution/pick_0110.png",
+      "sha256": "1fb03e0845f1c1911f473ac08ec0ebb3dbec9ae1ea350dcf4b096fce9a0a79a9",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "original_video_frame_index": 230,
+      "original_video_time_seconds": 9.2,
+      "presentation_time_seconds": 9.17,
+      "comparison_rgb_mae_0_255": 2.422797918319702
+    }
+  }
+}

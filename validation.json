@@ -9,13 +9,13 @@
   "presentation_result_counts_checked": true,
   "pick_generation_count_identity_checked": true,
   "visual_checks": [
-    "Early-time appearance contact sheet for two existing presentation clips",
-    "Eight-panel visual-randomization figure",
-    "Current report page8: randomization figure and caption; previous key-frame figures retained"
+    "Rebuilt report pages 5, 7 and 10: figures 2, 3 and 6, layout, labels, aspect ratios, and captions",
+    "Native original-video and presentation-frame comparison for pick keyframes",
+    "All seven PNG exports have 600-DPI metadata; all embedded report image pixels match selected source files exactly"
   ],
   "scope": "Typesetting, source provenance, presentation and author-supplied result transcription, and inspected implementation contracts; not a new evaluation or independent validation of each reported outcome",
-  "pdf_sha256": "250c1b5bc4f8d44a3797549f6a5d448434185af1cb2d8b3b70b13c1860bb57fc",
-  "tex_sha256": "d31c6a3aa337dc397626987cb98d11c66014533e5ac2492bac81fb9d0c15ffa7",
+  "pdf_sha256": "2132ece7a4984d64331905e13faefc624f63a5640a021a4cbb423b86f44cd804",
+  "tex_sha256": "95381b9605bd2191522169b938485981ee01f6276922987a5838e837417f735b",
   "author_supplied_pick_and_place_counts_checked": true,
   "result_rows": 9,
   "keyframe_clips": 5,
@@ -23,5 +23,9 @@
   "playback_copies_verified": 5,
   "randomization_frames": 8,
   "randomization_clips": 2,
-  "randomization_frames_pixel_exact": true
+  "randomization_frames_pixel_exact": true,
+  "all_figure_png_exports_600_dpi": true,
+  "all_33_pdf_images_source_pixel_exact": true,
+  "resolution_audit": "figure_resolution_audit.json",
+  "native_720p_pick_keyframes": 4
 }

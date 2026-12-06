@@ -1,0 +1,814 @@
+{
+  "prior_commit": "8cde36a76fe1128f903332db3748a1d947c2557f",
+  "export_policy": "PDF: original pixel dimensions, no downsampling, vector labels and diagrams. PNG: 600 DPI. No generative enhancement or artificial source upscaling.",
+  "figures": {
+    "1": {
+      "name": "pipeline",
+      "png_dimensions": [
+        7842,
+        2742
+      ],
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "pdf_images_before": [],
+      "pdf_images_after": [],
+      "vector_only": true
+    },
+    "2": {
+      "name": "references",
+      "png_dimensions": [
+        2812,
+        1346
+      ],
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "pdf_images_before": [
+        {
+          "page": 1,
+          "width": 230,
+          "height": 195,
+          "x_ppi": 100,
+          "y_ppi": 100
+        },
+        {
+          "page": 1,
+          "width": 223,
+          "height": 197,
+          "x_ppi": 100,
+          "y_ppi": 100
+        }
+      ],
+      "pdf_images_after": [
+        {
+          "page": 1,
+          "width": 1200,
+          "height": 1018,
+          "x_ppi": 524,
+          "y_ppi": 524
+        },
+        {
+          "page": 1,
+          "width": 1200,
+          "height": 1058,
+          "x_ppi": 539,
+          "y_ppi": 539
+        }
+      ],
+      "vector_only": false
+    },
+    "3": {
+      "name": "physical_teacher",
+      "png_dimensions": [
+        5622,
+        1551
+      ],
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "pdf_images_before": [
+        {
+          "page": 1,
+          "width": 306,
+          "height": 230,
+          "x_ppi": 100,
+          "y_ppi": 100
+        },
+        {
+          "page": 1,
+          "width": 306,
+          "height": 230,
+          "x_ppi": 100,
+          "y_ppi": 100
+        },
+        {
+          "page": 1,
+          "width": 306,
+          "height": 230,
+          "x_ppi": 100,
+          "y_ppi": 100
+        }
+      ],
+      "pdf_images_after": [
+        {
+          "page": 1,
+          "width": 640,
+          "height": 480,
+          "x_ppi": 209,
+          "y_ppi": 209
+        },
+        {
+          "page": 1,
+          "width": 640,
+          "height": 480,
+          "x_ppi": 209,
+          "y_ppi": 209
+        },
+        {
+          "page": 1,
+          "width": 640,
+          "height": 480,
+          "x_ppi": 209,
+          "y_ppi": 209
+        }
+      ],
+      "vector_only": false
+    },
+    "4": {
+      "name": "visual_randomization",
+      "png_dimensions": [
+        6791,
+        2335
+      ],
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "pdf_images_before": [
+        {
+          "page": 1,
+          "width": 265,
+          "height": 149,
+          "x_ppi": 100,
+          "y_ppi": 100
+        },
+        {
+          "page": 1,
+          "width": 265,
+          "height": 149,
+          "x_ppi": 100,
+          "y_ppi": 100
+        },
+        {
+          "page": 1,
+          "width": 265,
+          "height": 149,
+          "x_ppi": 100,
+          "y_ppi": 100
+        },
+        {
+          "page": 1,
+          "width": 265,
+          "height": 149,
+          "x_ppi": 100,
+          "y_ppi": 100
+        },
+        {
+          "page": 1,
+          "width": 265,
+          "height": 149,
+          "x_ppi": 100,
+          "y_ppi": 100
+        },
+        {
+          "page": 1,
+          "width": 265,
+          "height": 149,
+          "x_ppi": 100,
+          "y_ppi": 100
+        },
+        {
+          "page": 1,
+          "width": 265,
+          "height": 149,
+          "x_ppi": 100,
+          "y_ppi": 100
+        },
+        {
+          "page": 1,
+          "width": 265,
+          "height": 149,
+          "x_ppi": 100,
+          "y_ppi": 100
+        }
+      ],
+      "pdf_images_after": [
+        {
+          "page": 1,
+          "width": 640,
+          "height": 360,
+          "x_ppi": 242,
+          "y_ppi": 242
+        },
+        {
+          "page": 1,
+          "width": 640,
+          "height": 360,
+          "x_ppi": 242,
+          "y_ppi": 242
+        },
+        {
+          "page": 1,
+          "width": 640,
+          "height": 360,
+          "x_ppi": 242,
+          "y_ppi": 242
+        },
+        {
+          "page": 1,
+          "width": 640,
+          "height": 360,
+          "x_ppi": 242,
+          "y_ppi": 242
+        },
+        {
+          "page": 1,
+          "width": 640,
+          "height": 360,
+          "x_ppi": 242,
+          "y_ppi": 242
+        },
+        {
+          "page": 1,
+          "width": 640,
+          "height": 360,
+          "x_ppi": 242,
+          "y_ppi": 242
+        },
+        {
+          "page": 1,
+          "width": 640,
+          "height": 360,
+          "x_ppi": 242,
+          "y_ppi": 242
+        },
+        {
+          "page": 1,
+          "width": 640,
+          "height": 360,
+          "x_ppi": 242,
+          "y_ppi": 242
+        }
+      ],
+      "vector_only": false
+    },
+    "5": {
+      "name": "results",
+      "png_dimensions": [
+        5269,
+        1971
+      ],
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "pdf_images_before": [],
+      "pdf_images_after": [],
+      "vector_only": true
+    },
+    "6": {
+      "name": "tasks",
+      "png_dimensions": [
+        6791,
+        3445
+      ],
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "pdf_images_before": [
+        {
+          "page": 1,
+          "width": 265,
+          "height": 149,
+          "x_ppi": 100,
+          "y_ppi": 100
+        },
+        {
+          "page": 1,
+          "width": 265,
+          "height": 149,
+          "x_ppi": 100,
+          "y_ppi": 100
+        },
+        {
+          "page": 1,
+          "width": 265,
+          "height": 149,
+          "x_ppi": 100,
+          "y_ppi": 100
+        },
+        {
+          "page": 1,
+          "width": 265,
+          "height": 149,
+          "x_ppi": 100,
+          "y_ppi": 100
+        },
+        {
+          "page": 1,
+          "width": 265,
+          "height": 149,
+          "x_ppi": 100,
+          "y_ppi": 100
+        },
+        {
+          "page": 1,
+          "width": 265,
+          "height": 149,
+          "x_ppi": 100,
+          "y_ppi": 100
+        },
+        {
+          "page": 1,
+          "width": 265,
+          "height": 149,
+          "x_ppi": 100,
+          "y_ppi": 100
+        },
+        {
+          "page": 1,
+          "width": 265,
+          "height": 149,
+          "x_ppi": 100,
+          "y_ppi": 100
+        },
+        {
+          "page": 1,
+          "width": 265,
+          "height": 149,
+          "x_ppi": 100,
+          "y_ppi": 100
+        },
+        {
+          "page": 1,
+          "width": 265,
+          "height": 149,
+          "x_ppi": 100,
+          "y_ppi": 100
+        },
+        {
+          "page": 1,
+          "width": 265,
+          "height": 149,
+          "x_ppi": 100,
+          "y_ppi": 100
+        },
+        {
+          "page": 1,
+          "width": 265,
+          "height": 149,
+          "x_ppi": 100,
+          "y_ppi": 100
+        }
+      ],
+      "pdf_images_after": [
+        {
+          "page": 1,
+          "width": 1280,
+          "height": 720,
+          "x_ppi": 485,
+          "y_ppi": 485
+        },
+        {
+          "page": 1,
+          "width": 1280,
+          "height": 720,
+          "x_ppi": 485,
+          "y_ppi": 485
+        },
+        {
+          "page": 1,
+          "width": 1280,
+          "height": 720,
+          "x_ppi": 485,
+          "y_ppi": 485
+        },
+        {
+          "page": 1,
+          "width": 1280,
+          "height": 720,
+          "x_ppi": 485,
+          "y_ppi": 485
+        },
+        {
+          "page": 1,
+          "width": 640,
+          "height": 360,
+          "x_ppi": 242,
+          "y_ppi": 242
+        },
+        {
+          "page": 1,
+          "width": 640,
+          "height": 360,
+          "x_ppi": 242,
+          "y_ppi": 242
+        },
+        {
+          "page": 1,
+          "width": 640,
+          "height": 360,
+          "x_ppi": 242,
+          "y_ppi": 242
+        },
+        {
+          "page": 1,
+          "width": 640,
+          "height": 360,
+          "x_ppi": 242,
+          "y_ppi": 242
+        },
+        {
+          "page": 1,
+          "width": 640,
+          "height": 360,
+          "x_ppi": 242,
+          "y_ppi": 242
+        },
+        {
+          "page": 1,
+          "width": 640,
+          "height": 360,
+          "x_ppi": 242,
+          "y_ppi": 242
+        },
+        {
+          "page": 1,
+          "width": 640,
+          "height": 360,
+          "x_ppi": 242,
+          "y_ppi": 242
+        },
+        {
+          "page": 1,
+          "width": 640,
+          "height": 360,
+          "x_ppi": 242,
+          "y_ppi": 242
+        }
+      ],
+      "vector_only": false
+    },
+    "7": {
+      "name": "hardware",
+      "png_dimensions": [
+        5610,
+        5154
+      ],
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "pdf_images_before": [
+        {
+          "page": 1,
+          "width": 206,
+          "height": 366,
+          "x_ppi": 100,
+          "y_ppi": 100
+        },
+        {
+          "page": 1,
+          "width": 206,
+          "height": 366,
+          "x_ppi": 100,
+          "y_ppi": 100
+        },
+        {
+          "page": 1,
+          "width": 206,
+          "height": 366,
+          "x_ppi": 100,
+          "y_ppi": 100
+        },
+        {
+          "page": 1,
+          "width": 206,
+          "height": 366,
+          "x_ppi": 100,
+          "y_ppi": 100
+        },
+        {
+          "page": 1,
+          "width": 206,
+          "height": 366,
+          "x_ppi": 100,
+          "y_ppi": 100
+        },
+        {
+          "page": 1,
+          "width": 206,
+          "height": 366,
+          "x_ppi": 100,
+          "y_ppi": 100
+        },
+        {
+          "page": 1,
+          "width": 206,
+          "height": 366,
+          "x_ppi": 100,
+          "y_ppi": 100
+        },
+        {
+          "page": 1,
+          "width": 206,
+          "height": 366,
+          "x_ppi": 100,
+          "y_ppi": 100
+        }
+      ],
+      "pdf_images_after": [
+        {
+          "page": 1,
+          "width": 360,
+          "height": 640,
+          "x_ppi": 175,
+          "y_ppi": 175
+        },
+        {
+          "page": 1,
+          "width": 360,
+          "height": 640,
+          "x_ppi": 175,
+          "y_ppi": 175
+        },
+        {
+          "page": 1,
+          "width": 360,
+          "height": 640,
+          "x_ppi": 175,
+          "y_ppi": 175
+        },
+        {
+          "page": 1,
+          "width": 360,
+          "height": 640,
+          "x_ppi": 175,
+          "y_ppi": 175
+        },
+        {
+          "page": 1,
+          "width": 360,
+          "height": 640,
+          "x_ppi": 175,
+          "y_ppi": 175
+        },
+        {
+          "page": 1,
+          "width": 360,
+          "height": 640,
+          "x_ppi": 175,
+          "y_ppi": 175
+        },
+        {
+          "page": 1,
+          "width": 360,
+          "height": 640,
+          "x_ppi": 175,
+          "y_ppi": 175
+        },
+        {
+          "page": 1,
+          "width": 360,
+          "height": 640,
+          "x_ppi": 175,
+          "y_ppi": 175
+        }
+      ],
+      "vector_only": false
+    }
+  },
+  "compiled_report_images_match_source_pixels_exactly": true,
+  "pixel_comparison_note": "Matplotlib stores raster rows bottom-up in PDF image streams; comparison reverses those rows to account for the PDF placement transform. Displayed images retain original orientation.",
+  "compiled_report_image_count": 33,
+  "compiled_report_images": [
+    {
+      "page": 5,
+      "width": 1200,
+      "height": 1018,
+      "x_ppi": 722,
+      "y_ppi": 722
+    },
+    {
+      "page": 5,
+      "width": 1200,
+      "height": 1058,
+      "x_ppi": 743,
+      "y_ppi": 743
+    },
+    {
+      "page": 7,
+      "width": 640,
+      "height": 480,
+      "x_ppi": 278,
+      "y_ppi": 278
+    },
+    {
+      "page": 7,
+      "width": 640,
+      "height": 480,
+      "x_ppi": 278,
+      "y_ppi": 278
+    },
+    {
+      "page": 7,
+      "width": 640,
+      "height": 480,
+      "x_ppi": 278,
+      "y_ppi": 278
+    },
+    {
+      "page": 8,
+      "width": 640,
+      "height": 360,
+      "x_ppi": 388,
+      "y_ppi": 388
+    },
+    {
+      "page": 8,
+      "width": 640,
+      "height": 360,
+      "x_ppi": 388,
+      "y_ppi": 388
+    },
+    {
+      "page": 8,
+      "width": 640,
+      "height": 360,
+      "x_ppi": 388,
+      "y_ppi": 388
+    },
+    {
+      "page": 8,
+      "width": 640,
+      "height": 360,
+      "x_ppi": 388,
+      "y_ppi": 388
+    },
+    {
+      "page": 8,
+      "width": 640,
+      "height": 360,
+      "x_ppi": 388,
+      "y_ppi": 388
+    },
+    {
+      "page": 8,
+      "width": 640,
+      "height": 360,
+      "x_ppi": 388,
+      "y_ppi": 388
+    },
+    {
+      "page": 8,
+      "width": 640,
+      "height": 360,
+      "x_ppi": 388,
+      "y_ppi": 388
+    },
+    {
+      "page": 8,
+      "width": 640,
+      "height": 360,
+      "x_ppi": 388,
+      "y_ppi": 388
+    },
+    {
+      "page": 10,
+      "width": 1280,
+      "height": 720,
+      "x_ppi": 777,
+      "y_ppi": 777
+    },
+    {
+      "page": 10,
+      "width": 1280,
+      "height": 720,
+      "x_ppi": 777,
+      "y_ppi": 777
+    },
+    {
+      "page": 10,
+      "width": 1280,
+      "height": 720,
+      "x_ppi": 777,
+      "y_ppi": 777
+    },
+    {
+      "page": 10,
+      "width": 1280,
+      "height": 720,
+      "x_ppi": 777,
+      "y_ppi": 777
+    },
+    {
+      "page": 10,
+      "width": 640,
+      "height": 360,
+      "x_ppi": 388,
+      "y_ppi": 388
+    },
+    {
+      "page": 10,
+      "width": 640,
+      "height": 360,
+      "x_ppi": 388,
+      "y_ppi": 388
+    },
+    {
+      "page": 10,
+      "width": 640,
+      "height": 360,
+      "x_ppi": 388,
+      "y_ppi": 388
+    },
+    {
+      "page": 10,
+      "width": 640,
+      "height": 360,
+      "x_ppi": 388,
+      "y_ppi": 388
+    },
+    {
+      "page": 10,
+      "width": 640,
+      "height": 360,
+      "x_ppi": 388,
+      "y_ppi": 388
+    },
+    {
+      "page": 10,
+      "width": 640,
+      "height": 360,
+      "x_ppi": 388,
+      "y_ppi": 388
+    },
+    {
+      "page": 10,
+      "width": 640,
+      "height": 360,
+      "x_ppi": 388,
+      "y_ppi": 388
+    },
+    {
+      "page": 10,
+      "width": 640,
+      "height": 360,
+      "x_ppi": 388,
+      "y_ppi": 388
+    },
+    {
+      "page": 11,
+      "width": 360,
+      "height": 640,
+      "x_ppi": 232,
+      "y_ppi": 232
+    },
+    {
+      "page": 11,
+      "width": 360,
+      "height": 640,
+      "x_ppi": 232,
+      "y_ppi": 232
+    },
+    {
+      "page": 11,
+      "width": 360,
+      "height": 640,
+      "x_ppi": 232,
+      "y_ppi": 232
+    },
+    {
+      "page": 11,
+      "width": 360,
+      "height": 640,
+      "x_ppi": 232,
+      "y_ppi": 232
+    },
+    {
+      "page": 11,
+      "width": 360,
+      "height": 640,
+      "x_ppi": 232,
+      "y_ppi": 232
+    },
+    {
+      "page": 11,
+      "width": 360,
+      "height": 640,
+      "x_ppi": 232,
+      "y_ppi": 232
+    },
+    {
+      "page": 11,
+      "width": 360,
+      "height": 640,
+      "x_ppi": 232,
+      "y_ppi": 232
+    },
+    {
+      "page": 11,
+      "width": 360,
+      "height": 640,
+      "x_ppi": 232,
+      "y_ppi": 232
+    }
+  ],
+  "compiled_report_sha256": "2132ece7a4984d64331905e13faefc624f63a5640a021a4cbb423b86f44cd804",
+  "results_csv_unchanged": true
+}

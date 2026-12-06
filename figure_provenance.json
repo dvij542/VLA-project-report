@@ -1,7 +1,7 @@
 {
   "visual_randomization": "Eight unmodified frames from slide9 pick-and-place and drawer GIFs in the supplied PPTX. Four appearance examples per task from nearby early playback times. Exact members, frame indices, timestamps, and hashes in randomization_manifest.json. Not same-state counterfactual renders or camera-calibration evidence.",
   "pipeline": "Original vector schematic of inspected project control/data interfaces; not experimental imagery.",
-  "tasks": "Four chronological key frames for each of three embedded slide9 animations in the supplied PPTX; original aspect ratios and exact GIF timestamps preserved. Randomized replays, not identified visual-student evaluation episodes. See keyframe_manifest.json.",
+  "tasks": "Four chronological key frames for each of three slide9 animations. Pick uses matched 1280x720 frames recovered from the original video (high_resolution_sources.json); other rows retain native 640x360 presentation frames. Timestamps follow the presentation playback clock; native-video alignment is documented. Original aspect ratios preserved. Randomized replays, not identified visual-student evaluation episodes. See keyframe_manifest.json.",
   "references": "Supplied VLA class presentation, slide 6, two unaltered embedded images.",
   "physical_teacher": "Existing RL6999 evaluation, episode00, third_person frames0000/0350/0700; no new rollout.",
   "results": "Pick/drawer: supplied VLA class presentation slide11. Pick and place: author-supplied counts KD10/20, ES13/20, CR9/20. Wilson95 marginal intervals computed from reported counts.",

@@ -5,7 +5,7 @@ Prepared December 5, 2026
 CONTENTS
 main.tex              Editable report; first page is the required extended abstract
 references.bib        References, including the supplied prior manuscript and slides
-figures/              Seven PDF and PNG figure sets
+figures/              Seven native-image/vector PDF and 600-DPI PNG figure sets
 source_assets/        Only the project image assets used to reproduce figures
 make_figures.py       Deterministic figure and Wilson-interval generation
 presentation_results.csv  Presentation and author-supplied counts, preserving denominators
@@ -30,7 +30,11 @@ extract_presentation_keyframes.py. The visual-randomization figure adds eight
 frames from nearby early replay times, recorded in randomization_manifest.json
 and regenerated with extract_randomization_frames.py. Full-duration MP4 copies
 are in media/. Figures preserve image
-aspect ratios. No new simulation or generated experimental imagery is involved.
+aspect ratios. Pick key frames now use matched native 1280x720 original-video
+frames (high_resolution_sources.json); all other embedded images retain their
+full native pixels, without the prior PDF downsampling. PDF labels and diagrams
+remain vector. See figure_resolution_audit.json for resolution checks. No new
+simulation or generated experimental imagery is involved.
 
 AUTHOR ITEMS TO COMPLETE
 1. Pick-and-place counts were subsequently supplied by the authors:

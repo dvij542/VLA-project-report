@@ -18,12 +18,14 @@ ROOT = Path(__file__).resolve().parent
 FIG = ROOT / 'figures'
 FIG.mkdir(exist_ok=True)
 plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 9,
-                     'pdf.fonttype': 42, 'ps.fonttype': 42})
+                     'pdf.fonttype': 42, 'ps.fonttype': 42,
+                     'image.interpolation': 'none', 'image.resample': False})
 BLUE, TEAL, ORANGE, DARK = '#315b88', '#237e78', '#c47a29', '#22313e'
 
 def save(fig, name):
-    fig.savefig(FIG / (name+'.pdf'), bbox_inches='tight', pad_inches=.035)
-    fig.savefig(FIG / (name+'.png'), dpi=180, bbox_inches='tight', pad_inches=.035)
+    # PDF keeps source image pixels intact; typography and geometry remain vector.
+    fig.savefig(FIG / (name+'.pdf'), dpi=600, bbox_inches='tight', pad_inches=.035)
+    fig.savefig(FIG / (name+'.png'), dpi=600, bbox_inches='tight', pad_inches=.035)
     plt.close(fig)
 
 def box(ax, x, y, w, h, heading, body, color):
@@ -55,7 +57,14 @@ ax.text(.22,.72,r'$z_t=\mathrm{FSQ}(E(\bar\tau,t)+0.1\,\Delta z_t)$'+'\nTeacher 
 ax.text(8.0,.78,'Frozen SONIC → 29 body targets\nWuji drives → 20 targets per hand',fontsize=12,color=DARK,va='center')
 save(fig,'pipeline')
 
-# Qualitative filmstrips use exact frames extracted from the supplied PPTX.
+# Preserve native source pixels; use matched original-video frames when available.
+high_resolution = json.loads((ROOT/'high_resolution_sources.json').read_text())
+image_overrides = high_resolution['overrides']
+
+def source_image(path):
+    return Image.open(ROOT / image_overrides.get(path, {}).get('path', path))
+
+# Qualitative filmstrips correspond to the supplied PPTX animations.
 keyframes = json.loads((ROOT/'keyframe_manifest.json').read_text())
 clips = {clip['name']: clip for clip in keyframes['clips']}
 
@@ -65,7 +74,7 @@ def filmstrip(names, titles, figsize, figure_name):
         clip = clips[name]
         for col, frame in enumerate(clip['frames']):
             ax = axes[row, col]
-            ax.imshow(Image.open(ROOT/frame['path']))
+            ax.imshow(source_image(frame['path']))
             ax.set_xticks([]); ax.set_yticks([])
             for spine in ax.spines.values():
                 spine.set_edgecolor('#d6dde3'); spine.set_linewidth(.7)
@@ -126,7 +135,7 @@ fig, axes = plt.subplots(2, 4, figsize=(12, 4.2))
 for row, clip in enumerate(randomization['clips']):
     for col, frame in enumerate(clip['frames']):
         ax = axes[row, col]
-        ax.imshow(Image.open(ROOT/frame['path']))
+        ax.imshow(source_image(frame['path']))
         ax.set_xticks([]); ax.set_yticks([])
         ax.set_title(f"Variant {col + 1}  |  t = {frame['time_seconds']:.2f} s",
                      fontsize=11, color=DARK, pad=6)
@@ -140,7 +149,7 @@ save(fig, 'visual_randomization')
 provenance={
  'visual_randomization':'Eight unmodified frames from slide9 pick-and-place and drawer GIFs in the supplied PPTX. Four appearance examples per task from nearby early playback times. Exact members, frame indices, timestamps, and hashes in randomization_manifest.json. Not same-state counterfactual renders or camera-calibration evidence.',
  'pipeline':'Original vector schematic of inspected project control/data interfaces; not experimental imagery.',
- 'tasks':'Four chronological key frames for each of three embedded slide9 animations in the supplied PPTX; original aspect ratios and exact GIF timestamps preserved. Randomized replays, not identified visual-student evaluation episodes. See keyframe_manifest.json.',
+ 'tasks':'Four chronological key frames for each of three slide9 animations. Pick uses matched 1280x720 frames recovered from the original video (high_resolution_sources.json); other rows retain native 640x360 presentation frames. Timestamps follow the presentation playback clock; native-video alignment is documented. Original aspect ratios preserved. Randomized replays, not identified visual-student evaluation episodes. See keyframe_manifest.json.',
  'references':'Supplied VLA class presentation, slide 6, two unaltered embedded images.',
  'physical_teacher':'Existing RL6999 evaluation, episode00, third_person frames0000/0350/0700; no new rollout.',
  'results':'Pick/drawer: supplied VLA class presentation slide11. Pick and place: author-supplied counts KD10/20, ES13/20, CR9/20. Wilson95 marginal intervals computed from reported counts.',

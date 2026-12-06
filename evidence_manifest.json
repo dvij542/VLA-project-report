@@ -15,6 +15,11 @@
       "filename": "image _1_.png",
       "sha256": "526b65f664279457fcb10dd7a1cb0535bbc05857c9bfcc0ca3dfc2b67906ba05",
       "role": "Class requirement: one-page extended abstract; conference-length guideline, no hard length limit"
+    },
+    {
+      "filename": "VLA class presentation.pptx",
+      "sha256": "a8871bcc2d6b0159e931893b5d75d95e28e27f4702aed97d1631022aa143ccbd",
+      "role": "Embedded animated GIFs used for task and hardware key-frame sequences"
     }
   ],
   "inspected_sources": [
@@ -148,5 +153,12 @@
       ]
     }
   },
-  "author_supplied_counts_source": "Explicit author request to update the report with pick-and-place counts; no new evaluation was run."
+  "author_supplied_counts_source": "Explicit author request to update the report with pick-and-place counts; no new evaluation was run.",
+  "keyframe_evidence": {
+    "manifest": "keyframe_manifest.json",
+    "clips": 5,
+    "frames": 20,
+    "scope": "Slide 9 clips are randomized-rendering replays, not identified visual-student evaluation episodes. Slide 13 clips are qualitative hardware trials.",
+    "selection": "Four chronological key frames per clip, chosen after viewing a 12-frame contact sheet. No new simulation or synthetic image content."
+  }
 }

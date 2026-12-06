@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "page_count": 12,
+  "page_count": 13,
   "extended_abstract_page_count": 1,
   "figure_count": 6,
   "resolved_citations": 14,
@@ -9,14 +9,16 @@
   "presentation_result_counts_checked": true,
   "pick_generation_count_identity_checked": true,
   "visual_checks": [
-    "Updated extended abstract (page 1)",
-    "Updated results table (page 9)",
-    "Updated three-task results figure (page 10)",
-    "Updated evidence appendix (page 12)"
+    "Five 12-frame contact sheets for temporal selection",
+    "Task and hardware filmstrip figures",
+    "Final report pages10 and11: key-frame figures, captions, and layout"
   ],
   "scope": "Typesetting, source provenance, presentation and author-supplied result transcription, and inspected implementation contracts; not a new evaluation or independent validation of each reported outcome",
-  "pdf_sha256": "96ab619a858f7e546913650ffbbbf378c73411018b55825f37422cbff7921671",
-  "tex_sha256": "3ff5d33adb9c9d8d09460cd87e58569f86f6cc1cf5870fa9d640449a192aec73",
+  "pdf_sha256": "94a04e554b4ab3943becfeed896c10e7a2da715395de2a9a0ab48390aa5535ae",
+  "tex_sha256": "7cc445bcd672ee0020d1da39b402fac6109c57b11f513ca5afb79b1cba4886fe",
   "author_supplied_pick_and_place_counts_checked": true,
-  "result_rows": 9
+  "result_rows": 9,
+  "keyframe_clips": 5,
+  "keyframes": 20,
+  "playback_copies_verified": 5
 }

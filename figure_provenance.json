@@ -1,8 +1,8 @@
 {
   "pipeline": "Original vector schematic of inspected project control/data interfaces; not experimental imagery.",
-  "tasks": "Supplied VLA class presentation, slide 9, three unaltered embedded images.",
+  "tasks": "Four chronological key frames for each of three embedded slide9 animations in the supplied PPTX; original aspect ratios and exact GIF timestamps preserved. Randomized replays, not identified visual-student evaluation episodes. See keyframe_manifest.json.",
   "references": "Supplied VLA class presentation, slide 6, two unaltered embedded images.",
   "physical_teacher": "Existing RL6999 evaluation, episode00, third_person frames0000/0350/0700; no new rollout.",
   "results": "Pick/drawer: supplied VLA class presentation slide11. Pick and place: author-supplied counts KD10/20, ES13/20, CR9/20. Wilson95 marginal intervals computed from reported counts.",
-  "hardware": "Supplied VLA class presentation slide13; two embedded real-robot images. No numerical hardware success claim."
+  "hardware": "Four chronological key frames from each of two real-robot animations embedded in slide13 of the supplied PPTX. Original portrait frames and GIF timestamps preserved. No numerical hardware success claim. See keyframe_manifest.json."
 }

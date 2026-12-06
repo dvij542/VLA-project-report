@@ -1,0 +1,199 @@
+{
+  "source": "VLA class presentation.pptx",
+  "source_sha256": "a8871bcc2d6b0159e931893b5d75d95e28e27f4702aed97d1631022aa143ccbd",
+  "time_convention": "Frame-start time from cumulative embedded GIF delays, in seconds; zero-based frame indices.",
+  "selection": "Four chronological key frames per clip, chosen after viewing a 12-frame contact sheet. No new simulation or synthetic image content.",
+  "scope": "Slide 9 clips are randomized-rendering replays, not identified visual-student evaluation episodes. Slide 13 clips are qualitative hardware trials.",
+  "clips": [
+    {
+      "name": "pick",
+      "slide": 9,
+      "pptx_member": "ppt/media/image10.gif",
+      "source_sha256": "b0dc09b3768ef367712cc0c750bb970c93b541703ff00a54eeda07da6cbd0fdd",
+      "dimensions": [
+        640,
+        360
+      ],
+      "frame_count": 240,
+      "frames": [
+        {
+          "frame_index": 0,
+          "time_seconds": 0.0,
+          "path": "source_assets/keyframes/pick_0000.png",
+          "sha256": "74c81d8524ca6982ecbdbe3fb73e2d02eb4f62c4a470c966c701093988171120"
+        },
+        {
+          "frame_index": 40,
+          "time_seconds": 3.33,
+          "path": "source_assets/keyframes/pick_0040.png",
+          "sha256": "e3a2c39d9f76dc937f12e12fb950539027427f3d99a79a0f456d9a66902bc4be"
+        },
+        {
+          "frame_index": 70,
+          "time_seconds": 5.83,
+          "path": "source_assets/keyframes/pick_0070.png",
+          "sha256": "7c99262796570d4cfe053db28a73900eb1b51ae42f0a6d962171e45cc987c4b1"
+        },
+        {
+          "frame_index": 110,
+          "time_seconds": 9.17,
+          "path": "source_assets/keyframes/pick_0110.png",
+          "sha256": "cc8328d2878322628c4585a54a1e6b609b2d7f810f7ecff5e470d6dc9176a3eb"
+        }
+      ],
+      "duration_seconds": 20.0
+    },
+    {
+      "name": "pick_and_place",
+      "slide": 9,
+      "pptx_member": "ppt/media/image6.gif",
+      "source_sha256": "7b509a9e9ef84c6ff802e9362c3bcdba51e851e983aa98dda3f2cd85e7b062bd",
+      "dimensions": [
+        640,
+        360
+      ],
+      "frame_count": 151,
+      "frames": [
+        {
+          "frame_index": 0,
+          "time_seconds": 0.0,
+          "path": "source_assets/keyframes/pick_and_place_0000.png",
+          "sha256": "78a9446ae38dbcabec392112bcb0dd784aca19be4373a5795cacaf0da2d43f58"
+        },
+        {
+          "frame_index": 50,
+          "time_seconds": 5.0,
+          "path": "source_assets/keyframes/pick_and_place_0050.png",
+          "sha256": "a79435ecd6455414fcb1b0fb2a595241242d710758ab61cc6df82fd2bb437484"
+        },
+        {
+          "frame_index": 90,
+          "time_seconds": 9.0,
+          "path": "source_assets/keyframes/pick_and_place_0090.png",
+          "sha256": "21f1726765ea30d37ea371be6c7fdd9fceec42a20c58fbe197ecfbcec3ebb81e"
+        },
+        {
+          "frame_index": 150,
+          "time_seconds": 15.0,
+          "path": "source_assets/keyframes/pick_and_place_0150.png",
+          "sha256": "28e9a69891efb229bfc2562611d2e46b5cbec64072b0679f9bb99fedb7f00333"
+        }
+      ],
+      "duration_seconds": 15.1
+    },
+    {
+      "name": "drawer",
+      "slide": 9,
+      "pptx_member": "ppt/media/image5.gif",
+      "source_sha256": "470be4d2a177e93b879217416a46c785697a5611a6d16181d2ddd787376da1e5",
+      "dimensions": [
+        640,
+        360
+      ],
+      "frame_count": 78,
+      "frames": [
+        {
+          "frame_index": 0,
+          "time_seconds": 0.0,
+          "path": "source_assets/keyframes/drawer_0000.png",
+          "sha256": "e5ee40f6c1855ba4c18fc65bb345ab63a3adb6c81740fcb8c18356a6d36a7fc7"
+        },
+        {
+          "frame_index": 28,
+          "time_seconds": 2.8,
+          "path": "source_assets/keyframes/drawer_0028.png",
+          "sha256": "277609e739b573f6cdaeba73c75f9f96eb3b1c900f4cfe705cb7c062dabf9104"
+        },
+        {
+          "frame_index": 48,
+          "time_seconds": 4.8,
+          "path": "source_assets/keyframes/drawer_0048.png",
+          "sha256": "2cae7aedb71c953b812efdc5ae88efb12ac3171e86bfd04f0c365dd848f460dd"
+        },
+        {
+          "frame_index": 77,
+          "time_seconds": 7.7,
+          "path": "source_assets/keyframes/drawer_0077.png",
+          "sha256": "11b9337870c9217409123d081eee05db58e811e1ffe657a8423a15c46d5e55f2"
+        }
+      ],
+      "duration_seconds": 7.8
+    },
+    {
+      "name": "hardware_trial1",
+      "slide": 13,
+      "pptx_member": "ppt/media/image14.gif",
+      "source_sha256": "14fa586275598e622e5b30bbfbd2f2448c322e165693b6d8419434af6e6780f8",
+      "dimensions": [
+        360,
+        640
+      ],
+      "frame_count": 89,
+      "frames": [
+        {
+          "frame_index": 0,
+          "time_seconds": 0.0,
+          "path": "source_assets/keyframes/hardware_trial1_0000.png",
+          "sha256": "7b3e98337ec0cbb2557fe76dda0dea4ef55153cf5ecf74f1f5d2c8e4ca64b855"
+        },
+        {
+          "frame_index": 35,
+          "time_seconds": 2.33,
+          "path": "source_assets/keyframes/hardware_trial1_0035.png",
+          "sha256": "6be6d11c720527cc881295af68071f1aeef49ba67c3b1f336debddae5eeca190"
+        },
+        {
+          "frame_index": 65,
+          "time_seconds": 4.33,
+          "path": "source_assets/keyframes/hardware_trial1_0065.png",
+          "sha256": "2ca145e162b4fae82641023ee0a7034168880c621c50936df00a328841971d76"
+        },
+        {
+          "frame_index": 88,
+          "time_seconds": 5.87,
+          "path": "source_assets/keyframes/hardware_trial1_0088.png",
+          "sha256": "0c67104d1c9e07856bc5868ec22c786c21328c4fc1a94c6e87a8223ad1753bff"
+        }
+      ],
+      "duration_seconds": 5.94
+    },
+    {
+      "name": "hardware_trial2",
+      "slide": 13,
+      "pptx_member": "ppt/media/image7.gif",
+      "source_sha256": "0a129204877f4a17b7b01e1dd70dc1e00a4831982fc07d057d4bb4ef490726d4",
+      "dimensions": [
+        360,
+        640
+      ],
+      "frame_count": 92,
+      "frames": [
+        {
+          "frame_index": 0,
+          "time_seconds": 0.0,
+          "path": "source_assets/keyframes/hardware_trial2_0000.png",
+          "sha256": "5e8227941134089861a959c0b27aededcf3e103f35c8b689fc083772d5d2f294"
+        },
+        {
+          "frame_index": 30,
+          "time_seconds": 2.0,
+          "path": "source_assets/keyframes/hardware_trial2_0030.png",
+          "sha256": "d1089143fc86c74b8c9e52dbd066f6dce8f76b5047fd5036626996eee27f48f1"
+        },
+        {
+          "frame_index": 58,
+          "time_seconds": 3.87,
+          "path": "source_assets/keyframes/hardware_trial2_0058.png",
+          "sha256": "4730cf67a468275a2ffac042b05e349099da1ae656fd2608596fafaa90adff55"
+        },
+        {
+          "frame_index": 91,
+          "time_seconds": 6.07,
+          "path": "source_assets/keyframes/hardware_trial2_0091.png",
+          "sha256": "b89fcd36b8438aebcec1cebad6a4a014575950f9c1a9812fc3361734eb3e9b86"
+        }
+      ],
+      "duration_seconds": 6.14
+    }
+  ]
+}

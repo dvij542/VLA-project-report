@@ -1,0 +1,75 @@
+{
+  "conversion": "GIF to H.264 MP4, CRF18, no crop/resize, variable frame timing, no audio in source",
+  "clips": [
+    {
+      "name": "pick",
+      "path": "media/pick.mp4",
+      "sha256": "833b88f19813e053f6c2310e238010e7c46f8a4290acd5fdd48f508320ad2eda",
+      "source_member": "ppt/media/image10.gif",
+      "source_sha256": "b0dc09b3768ef367712cc0c750bb970c93b541703ff00a54eeda07da6cbd0fdd",
+      "frames": 240,
+      "duration_seconds": 20.0,
+      "dimensions": [
+        640,
+        360
+      ],
+      "bytes": 3441790
+    },
+    {
+      "name": "pick_and_place",
+      "path": "media/pick_and_place.mp4",
+      "sha256": "5ceb0a38fb10dc2cc0c18aef0a5c4debb760987442c530eb44315950754b9746",
+      "source_member": "ppt/media/image6.gif",
+      "source_sha256": "7b509a9e9ef84c6ff802e9362c3bcdba51e851e983aa98dda3f2cd85e7b062bd",
+      "frames": 151,
+      "duration_seconds": 15.1,
+      "dimensions": [
+        640,
+        360
+      ],
+      "bytes": 4267738
+    },
+    {
+      "name": "drawer",
+      "path": "media/drawer.mp4",
+      "sha256": "013060c5fff88c860e5a1cdd5f4dc186a2140f7b8f4cf2f2b88ffe84703a5c65",
+      "source_member": "ppt/media/image5.gif",
+      "source_sha256": "470be4d2a177e93b879217416a46c785697a5611a6d16181d2ddd787376da1e5",
+      "frames": 78,
+      "duration_seconds": 7.8,
+      "dimensions": [
+        640,
+        360
+      ],
+      "bytes": 1911666
+    },
+    {
+      "name": "hardware_trial1",
+      "path": "media/hardware_trial1.mp4",
+      "sha256": "4229329fdc6d46c52ee99f90c0eebb47dac05c8dcfe0a49f0549c941bbfd505e",
+      "source_member": "ppt/media/image14.gif",
+      "source_sha256": "14fa586275598e622e5b30bbfbd2f2448c322e165693b6d8419434af6e6780f8",
+      "frames": 89,
+      "duration_seconds": 5.934,
+      "dimensions": [
+        360,
+        640
+      ],
+      "bytes": 1563320
+    },
+    {
+      "name": "hardware_trial2",
+      "path": "media/hardware_trial2.mp4",
+      "sha256": "c96fbf0ff1322068ada9c13d3c5385fb6da4084d5bc42a35409ce6c1996d60a0",
+      "source_member": "ppt/media/image7.gif",
+      "source_sha256": "0a129204877f4a17b7b01e1dd70dc1e00a4831982fc07d057d4bb4ef490726d4",
+      "frames": 92,
+      "duration_seconds": 6.134,
+      "dimensions": [
+        360,
+        640
+      ],
+      "bytes": 1464776
+    }
+  ]
+}

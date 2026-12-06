@@ -137,11 +137,8 @@ The robot first grasps the object, transports it to a basket, and releases it. C
 \paragraph{Open top drawer.}
 The hand approaches the upper drawer's handle, establishes a grasp, and pulls along the drawer's prismatic direction while the whole-body controller maintains support. The object-state adapter exposes drawer displacement and its reference velocity. The task combines a small contact target, finger timing, sustained pulling, and body stabilization. Drawer opening and a specified multi-finger grasp are distinct metrics: opening can occur with a different contact pattern. The presentation reports task success without a complete scoring manifest; we report those counts as supplied and do not silently equate them to a stricter finger-contact criterion from a different experiment.
 
-\begin{figure*}[t]
-\centering\includegraphics[width=\textwidth]{figures/tasks.pdf}
-\caption{\textbf{Task instances from the project presentation.} Pick, pick-and-place, and top-drawer opening share the body-token/finger interface and paired robot--object representation. These rendered examples illustrate scene construction; they are not themselves evidence of successful visual-policy rollouts.}
-\label{fig:tasks}
-\end{figure*}
+Figure~\ref{fig:tasks} presents key-frame sequences of the three tasks from the supplied presentation animations.
+
 
 \section{Agent-Guided Kinematic Reference Generation}
 \subsection{Semantic decomposition into numerical constraints}
@@ -333,14 +330,23 @@ Figure~\ref{fig:results} shows the counts with marginal 95\% Wilson intervals. F
 \label{fig:results}
 \end{figure*}
 
-\subsection{Qualitative hardware deployment}
-The presentation shows two real-robot pick deployment examples on a G1 with Wuji hands (Fig.~\ref{fig:hardware}). The intended deployment interface uses the onboard ego camera and body state to drive the same SONIC and hand-control stack. These examples establish qualitative hardware integration in the project, but the supplied material does not include a complete trial log, denominator, or scoring trace. We therefore report hardware deployment qualitatively and do not infer a two-for-two rate or a general sim-to-real success percentage from two illustrations. The separate ForceMan manuscript's nine-task hardware results are not results of this dexterous class project.
+\subsection{Qualitative task sequences}
+Figure~\ref{fig:tasks} replaces isolated snapshots with chronological key frames from the three randomized-rendering clips embedded in the project presentation. The sequences show approach, interaction, and the later task state; pick-and-place includes the final basket state, and drawer opening includes the extended drawer. Appearance switches are already present in the source clips. These are dataset-replay illustrations, not identified closed-loop student episodes, and do not add trials to Table~\ref{tab:results}.
 
-\begin{figure}[t]
-\centering\includegraphics[width=.88\columnwidth]{figures/hardware.pdf}
-\caption{\textbf{Real G1/Wuji deployment examples.} Two images extracted from the supplied presentation's hardware slide. They document the platform and pick setup. They are not a complete success/failure record and do not justify a quantitative hardware rate.}
+\begin{figure*}[!t]
+\centering\includegraphics[width=\textwidth]{figures/tasks.pdf}
+\caption{\textbf{Task progression in randomized replays.} Four chronological key frames per task, extracted directly from the embedded animations on slide 9. Rows show pick, pick-and-place, and drawer opening; timestamps are elapsed playback times in each source animation. Texture changes and inset views belong to the original clips. These sequences illustrate replayed interactions and appearance variation; they are not additional scored student rollouts.}
+\label{fig:tasks}
+\end{figure*}
+
+\subsection{Qualitative hardware deployment}
+The presentation contains two real-robot pick deployment clips on a G1 with Wuji hands. Figure~\ref{fig:hardware} shows four key frames from each clip, retaining the original portrait framing and chronological order. The intended deployment interface uses the onboard ego camera and body state to drive the same SONIC and hand-control stack. These examples establish qualitative hardware integration in the project, but the supplied material does not include a complete trial log, denominator, or scoring trace. We therefore report hardware deployment qualitatively and do not infer a two-for-two rate or a general sim-to-real success percentage from two selected clips. The separate ForceMan manuscript's nine-task hardware results are not results of this dexterous class project.
+
+\begin{figure*}[!t]
+\centering\includegraphics[width=\textwidth]{figures/hardware.pdf}
+\caption{\textbf{Real G1/Wuji pickup sequences.} Four timestamped key frames from each of the two hardware clips embedded in slide 13, showing the hand approaching the object and the subsequent lift/hold motion. Timestamps follow each embedded animation's playback clock. Original framing is preserved. These qualitative clips do not constitute a complete scored trial set or establish a hardware success rate.}
 \label{fig:hardware}
-\end{figure}
+\end{figure*}
 
 \subsection{What the project revealed}
 \paragraph{Semantic instructions need coordinate contracts.}
@@ -432,14 +438,14 @@ The inspected KD implementation has a DINOv3 ViT-B/16 encoder and a six-block, 7
 
 \section{Evidence Boundaries and Author Follow-Up}
 \label{app:evidence}
-The editable report includes machine-readable result counts and figure provenance. Pick and drawer results come from slide 11 of \emph{VLA class presentation}; pick-and-place results were supplied by the authors after that presentation (KD 10/20, ES 13/20, CR 9/20). The hardware images come from slide 13. The accompanying ForceMan manuscript supplies conceptual context, not additional dexterous results. Images of references and rendered scenes are labeled as such, and no generated illustration is presented as experimental evidence.
+The editable report includes machine-readable result counts and figure provenance. Pick and drawer results come from slide 11 of \emph{VLA class presentation}; pick-and-place results were supplied by the authors after that presentation (KD 10/20, ES 13/20, CR 9/20). The hardware key frames are extracted from the two animations embedded in slide 13 of the supplied PowerPoint; their indices, timestamps, and source hashes are recorded in the key-frame manifest. The accompanying ForceMan manuscript supplies conceptual context, not additional dexterous results. Images of references and rendered scenes are labeled as such, and no generated illustration is presented as experimental evidence.
 
 The verified pick release identifier begins \texttt{910a03bb5fee}; it contains 8,966 successful episodes and 6,285,166 frames. Its teacher checkpoint 6999 corresponds to 7,000 cumulative completed updates, with the final 1,000 adapting to the new yaw-range bundle; ``6999'' is a zero-based save index, not the update count. The small teacher video uses this checkpoint and three native-start reference cases. It is independent of the presentation's visual-policy table.
 
 Before a publication submission, the following items should be completed:
 \begin{enumerate}
 \item Link each reported student table cell to its checkpoint, dataset release, seed list, initial-pose sampler, hold duration, inference mode, and success-contract hash.
-\item Add a hardware trial manifest with task, checkpoint, calibration, conditions, successes, failures, and total attempts. Two presentation images alone cannot supply this statistic.
+\item Add a hardware trial manifest with task, checkpoint, calibration, conditions, successes, failures, and total attempts. Two selected presentation clips alone cannot supply this statistic.
 \item Verify whether every reported result uses the same initialization and appearance distribution. Historical recorded-start or fixed-appearance diagnostics must remain separate from fresh-pose randomized evaluation.
 \item Record task-specific tool provenance and human revision effort before making claims about autonomous generation or reduced labor.
 \end{enumerate}

@@ -24,13 +24,15 @@ The included main.bbl permits reference inspection without running BibTeX.
 REMAKE FIGURES (optional; prebuilt PDFs are included)
 Python dependencies: matplotlib, numpy, Pillow
 Run: python make_figures.py
-All image inputs needed by this script are included. Figures preserve image
+All image inputs needed by this script are included. Task and hardware figures
+use four timestamped key frames per clip; see keyframe_manifest.json and
+extract_presentation_keyframes.py. Full-duration MP4 copies are in media/. Figures preserve image
 aspect ratios. No new simulation or generated experimental imagery is involved.
 
 AUTHOR ITEMS TO COMPLETE
 1. Pick-and-place counts were subsequently supplied by the authors:
    KD 10/20 (50%), N1.7 ES 13/20 (65%), N1.7 CR 9/20 (45%).
-2. Hardware slide shows two examples but no scored trial set; no hardware rate
+2. Hardware slide contains two clips but no scored trial set; no hardware rate
    has been inferred from those images.
 3. Main result cells use presentation and subsequent author-supplied counts. Link each
    cell to its exact checkpoint, seed/pose manifest, hold and inference mode,

@@ -55,11 +55,28 @@ ax.text(.22,.72,r'$z_t=\mathrm{FSQ}(E(\bar\tau,t)+0.1\,\Delta z_t)$'+'\nTeacher 
 ax.text(8.0,.78,'Frozen SONIC → 29 body targets\nWuji drives → 20 targets per hand',fontsize=12,color=DARK,va='center')
 save(fig,'pipeline')
 
-fig, axs = plt.subplots(1,3,figsize=(12,2.8))
-for ax, idx, title in zip(axs,[9,10,11],['(a) Pick from table','(b) Pick and place in basket','(c) Open top drawer']):
-    ax.imshow(Image.open(ROOT/'source_assets'/f'slide-{idx:03d}.jpg')); ax.axis('off');ax.set_title(title,fontsize=13,weight='bold',color=DARK)
-fig.subplots_adjust(wspace=.025)
-save(fig,'tasks')
+# Qualitative filmstrips use exact frames extracted from the supplied PPTX.
+keyframes = json.loads((ROOT/'keyframe_manifest.json').read_text())
+clips = {clip['name']: clip for clip in keyframes['clips']}
+
+def filmstrip(names, titles, figsize, figure_name):
+    fig, axes = plt.subplots(len(names), 4, figsize=figsize, squeeze=False)
+    for row, (name, title) in enumerate(zip(names, titles)):
+        clip = clips[name]
+        for col, frame in enumerate(clip['frames']):
+            ax = axes[row, col]
+            ax.imshow(Image.open(ROOT/frame['path']))
+            ax.set_xticks([]); ax.set_yticks([])
+            for spine in ax.spines.values():
+                spine.set_edgecolor('#d6dde3'); spine.set_linewidth(.7)
+            ax.set_title(f"t = {frame['time_seconds']:.2f} s", fontsize=12, color=DARK, pad=5)
+            if col == 0:
+                ax.set_ylabel(title, fontsize=12, color=DARK, weight='bold', labelpad=12)
+    fig.subplots_adjust(left=.085, right=.995, bottom=.025, top=.95, wspace=.045, hspace=.28)
+    save(fig, figure_name)
+
+filmstrip(['pick', 'pick_and_place', 'drawer'],
+          ['Pick', 'Pick and place', 'Open drawer'], (12, 6.0), 'tasks')
 
 fig, axs = plt.subplots(1,2,figsize=(6,2.55))
 for ax,idx,title in zip(axs,[8,7],['Pick-and-place reference','Drawer reference']):
@@ -100,18 +117,15 @@ axs[0].set_ylabel('Reported closed-loop success',fontsize=12)
 fig.tight_layout()
 save(fig,'results')
 
-fig,axs=plt.subplots(1,2,figsize=(5,4.0))
-for ax,idx,title in zip(axs,[13,14],['Hardware trial 1','Hardware trial 2']):
-    ax.imshow(Image.open(ROOT/'source_assets'/f'slide-{idx:03d}.jpg'));ax.axis('off');ax.set_title(title,fontsize=10,color=DARK)
-fig.subplots_adjust(wspace=.03)
-save(fig,'hardware')
+filmstrip(['hardware_trial1', 'hardware_trial2'],
+          ['Hardware trial 1', 'Hardware trial 2'], (10, 9.0), 'hardware')
 
 provenance={
  'pipeline':'Original vector schematic of inspected project control/data interfaces; not experimental imagery.',
- 'tasks':'Supplied VLA class presentation, slide 9, three unaltered embedded images.',
+ 'tasks':'Four chronological key frames for each of three embedded slide9 animations in the supplied PPTX; original aspect ratios and exact GIF timestamps preserved. Randomized replays, not identified visual-student evaluation episodes. See keyframe_manifest.json.',
  'references':'Supplied VLA class presentation, slide 6, two unaltered embedded images.',
  'physical_teacher':'Existing RL6999 evaluation, episode00, third_person frames0000/0350/0700; no new rollout.',
  'results':'Pick/drawer: supplied VLA class presentation slide11. Pick and place: author-supplied counts KD10/20, ES13/20, CR9/20. Wilson95 marginal intervals computed from reported counts.',
- 'hardware':'Supplied VLA class presentation slide13; two embedded real-robot images. No numerical hardware success claim.'}
+ 'hardware':'Four chronological key frames from each of two real-robot animations embedded in slide13 of the supplied PPTX. Original portrait frames and GIF timestamps preserved. No numerical hardware success claim. See keyframe_manifest.json.'}
 (ROOT/'figure_provenance.json').write_text(json.dumps(provenance,indent=2)+'\n')
 print('Generated six figure sets and source-backed result CSV.')

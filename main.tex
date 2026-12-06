@@ -49,7 +49,7 @@ LLMs are useful at the specification layer because manipulation instructions des
 
 We instantiate the pipeline on a Unitree G1 with two Wuji hands: 29 body joints and 20 joints per hand. The teacher uses a frozen SONIC controller at its 100k checkpoint. PPO predicts a 64-dimensional residual before SONIC's finite scalar quantization, together with 40 bounded finger corrections. Isaac Sim/PhysX supplies the contact dynamics; neither the object nor the floating robot base is kinematically attached during physical execution. Successful teacher rollouts provide both recorded robot--object motion and the commands actually applied. We replay these recordings for visually randomized rendering and export synchronized data in LeRobot format. The visual students use a single ego RGB view, body joint angles, and gravity, without measured hand angles. They predict the shared 104-dimensional action interface: 64 SONIC values and 20 joint targets for each hand. We compare a diffusion-family KD baseline with GR00T N1.7 ES and CR.
 
-The completed pick data release contains 8,966 successful episodes from 9,600 attempted references (93.4\%). In the project presentation's closed-loop simulation results, pick success is 15/20 for KD, 17/20 for ES, and 13/30 for CR; drawer-opening success is 11/20, 8/20, and 6/20, respectively. We also construct a pick-and-place task, whose quantitative student results are pending, and present qualitative pick deployment on the physical G1 with Wuji hands. The denominators are small and unequal, and the presentation does not establish paired evaluation conditions for every model; these results are descriptive rather than a controlled ranking of architectures.
+The completed pick data release contains 8,966 successful episodes from 9,600 attempted references (93.4\%). In the project presentation's closed-loop simulation results, pick success is 15/20 for KD, 17/20 for ES, and 13/30 for CR; drawer-opening success is 11/20, 8/20, and 6/20, respectively. Author-supplied pick-and-place results are 10/20 for KD, 13/20 for ES, and 9/20 for CR. We also present qualitative pick deployment on the physical G1 with Wuji hands. The denominators are small and unequal, and the presentation does not establish paired evaluation conditions for every model; these results are descriptive rather than a controlled ranking of architectures.
 
 The contribution is an integrated, reproducible route from semantic task intent to whole-body dexterous interaction and ego-visual control. The study shows how reference programs can organize task design, how physical learning repairs contact errors, and how successful execution becomes supervision for a deployable student. It also identifies remaining limits: human-guided reference revision, sensitivity to contact and camera conventions, incomplete evaluation coverage, and the need for systematic hardware trials. We do not claim to be the first work on whole-body dexterous manipulation; the distinct emphasis is the coding-agent reference interface and its end-to-end integration with physical teachers and visual students.
 
@@ -63,7 +63,7 @@ The contribution is an integrated, reproducible route from semantic task intent 
 \end{center}
 \begin{minipage}{\textwidth}
 \small\textbf{Abstract.}
-Teleoperation remains a costly bottleneck for learning humanoid manipulation, particularly when whole-body control must be coordinated with high-dimensional dexterous hands. We investigate whether LLM coding agents can help replace task-specific demonstration collection with executable interaction references. An agent orchestrates motion-generation, motion-adaptation, and contact-IK tools to construct paired robot--object kinematic trajectories. A privileged reinforcement-learning teacher then co-tracks the robot and object in physics, correcting a frozen SONIC motion prior through latent residuals and explicit Wuji finger commands. Successful physical executions are rendered under visual randomization and distilled into ego-camera students with a common 104-dimensional body-token and finger-target interface. We instantiate pick, pick-and-place, and drawer-opening tasks on a Unitree G1 with Wuji hands. The pick release contains 8,966 successful demonstrations from 9,600 attempts. Presentation-reported visual-policy results reach 17/20 successes for pick and 11/20 for drawer opening, with different student architectures leading on the two tasks. Pick-and-place evaluation remains pending; hardware pick deployment is demonstrated qualitatively. The study supports reference trajectories as a reusable task-specification interface while exposing the importance of contact geometry, action-label fidelity, camera alignment, and careful evaluation provenance.
+Teleoperation remains a costly bottleneck for learning humanoid manipulation, particularly when whole-body control must be coordinated with high-dimensional dexterous hands. We investigate whether LLM coding agents can help replace task-specific demonstration collection with executable interaction references. An agent orchestrates motion-generation, motion-adaptation, and contact-IK tools to construct paired robot--object kinematic trajectories. A privileged reinforcement-learning teacher then co-tracks the robot and object in physics, correcting a frozen SONIC motion prior through latent residuals and explicit Wuji finger commands. Successful physical executions are rendered under visual randomization and distilled into ego-camera students with a common 104-dimensional body-token and finger-target interface. We instantiate pick, pick-and-place, and drawer-opening tasks on a Unitree G1 with Wuji hands. The pick release contains 8,966 successful demonstrations from 9,600 attempts. Reported visual-policy results reach 17/20 successes for pick, 13/20 for pick and place, and 11/20 for drawer opening, with different student architectures leading across tasks. Hardware pick deployment is demonstrated qualitatively. The study supports reference trajectories as a reusable task-specification interface while exposing the importance of contact geometry, action-label fidelity, camera alignment, and careful evaluation provenance.
 \vspace{12pt}
 \end{minipage}
 ]
@@ -83,7 +83,7 @@ Our contributions are:
 \begin{enumerate}
 \item \textbf{A common reference interface for interactive tasks.} Robot configurations, dexterous finger trajectories, and object poses or articulation states are specified together in executable agent-generated programs.
 \item \textbf{An integrated whole-body and dexterous learning pipeline.} A frozen body-control prior, latent-residual PPO teacher, explicit finger control, and success-filtered visual distillation share a consistent action contract.
-\item \textbf{A three-task study with explicit evidence boundaries.} We construct pick, pick-and-place, and drawer tasks, report visual-policy simulation results for pick and drawer, and show qualitative pick deployment on hardware. Quantitative pick-and-place and hardware success rates remain open.
+\item \textbf{A three-task study with explicit evidence boundaries.} We report visual-policy simulation results for pick, pick-and-place, and drawer tasks, and show qualitative pick deployment on hardware. Quantitative hardware success rates remain open.
 \end{enumerate}
 
 \begin{figure*}[t]
@@ -132,14 +132,14 @@ The right hand approaches a free object on a circular table, closes around it, a
 The verified pick success contract requires the whole object to remain more than 2\,cm above the table, without object--table contact exceeding 0.02\,N, for the final 2\,s. The robot must remain upright, with no fall or object drop. The implementation rejects root height below 0.45\,m or projected gravity $g_z>-0.4$, and object height below 0.3\,m. \emph{Fingertip contact and object uprightness are not required by this contract.} Contact counts and object tilt can be diagnostic without redefining success. This prevents a disagreement about fingertip sensors from silently changing reported outcomes.
 
 \paragraph{Pick and place.}
-The robot first grasps the object, transports it to a basket, and releases it. Compared with pickup, the reference adds a target container, a transport segment, and a transition from grasp retention to release. Grasp success alone is insufficient: a completed task must leave the object in the target container after release. The presentation contains kinematic and rendered examples for this task but marks its quantitative visual-policy evaluation as TBD. We preserve that status rather than inferring a placement rate from pickup results.
+The robot first grasps the object, transports it to a basket, and releases it. Compared with pickup, the reference adds a target container, a transport segment, and a transition from grasp retention to release. Grasp success alone is insufficient: a completed task must leave the object in the target container after release. The presentation contains kinematic and rendered examples for this task. The authors subsequently supplied visual-policy results of 10/20 for KD, 13/20 for N1.7 ES, and 9/20 for N1.7 CR; these measure the pick-and-place task rather than inheriting pickup success rates.
 
 \paragraph{Open top drawer.}
 The hand approaches the upper drawer's handle, establishes a grasp, and pulls along the drawer's prismatic direction while the whole-body controller maintains support. The object-state adapter exposes drawer displacement and its reference velocity. The task combines a small contact target, finger timing, sustained pulling, and body stabilization. Drawer opening and a specified multi-finger grasp are distinct metrics: opening can occur with a different contact pattern. The presentation reports task success without a complete scoring manifest; we report those counts as supplied and do not silently equate them to a stricter finger-contact criterion from a different experiment.
 
 \begin{figure*}[t]
 \centering\includegraphics[width=\textwidth]{figures/tasks.pdf}
-\caption{\textbf{Task instances from the project presentation.} Pick, pick-and-place, and top-drawer opening share the body-token/finger interface and paired robot--object representation. These rendered examples illustrate scene construction; they are not themselves evidence of successful visual-policy rollouts. Quantitative pick-and-place results are pending.}
+\caption{\textbf{Task instances from the project presentation.} Pick, pick-and-place, and top-drawer opening share the body-token/finger interface and paired robot--object representation. These rendered examples illustrate scene construction; they are not themselves evidence of successful visual-policy rollouts.}
 \label{fig:tasks}
 \end{figure*}
 
@@ -287,7 +287,7 @@ The implemented training objective is a conditional velocity-prediction loss. Fo
 \begin{equation}
 \mathcal L_{\mathrm{KD}}=\mathbb E\left[\|v_\theta(X_u,u\mid o_t)-(A-\epsilon)\|^2\right].
 \end{equation}
-Inference integrates the predicted velocity with ten Euler steps to produce a 50-step action chunk. This makes KD a diffusion-family generative-action baseline, related to but not numerically identical to the original DP formulation~\cite{dp,flow}. The run starts with fresh student/head and optimizer state while retaining its normal pretrained vision backbone. A saved 5k checkpoint is a verification milestone; the configured full KD training target is 500k iterations. The table below reports evaluated policies from the presentation, not proof that all runs reached their configured targets.
+Inference integrates the predicted velocity with ten Euler steps to produce a 50-step action chunk. This makes KD a diffusion-family generative-action baseline, related to but not numerically identical to the original DP formulation~\cite{dp,flow}. The run starts with fresh student/head and optimizer state while retaining its normal pretrained vision backbone. A saved 5k checkpoint is a verification milestone; the configured full KD training target is 500k iterations. The table below reports evaluated policies from the presentation and author updates, not proof that all runs reached their configured targets.
 
 \subsection{GR00T N1.7 ES and CR}
 We fine-tune the repository's N1.7 ES and CR variants on the same successful pick release, adapting their output embodiment to the 64 SONIC values and 40 hand targets. The recorded launch configuration retains a 40-step action horizon, in contrast to KD's 50 steps. It uses ego RGB and body29/gravity3 state without hand-angle observations. The experiment names ES and CR identify the actual model variants; the report does not infer an architectural advantage from their names or assume their pretraining and optimization budgets match KD.
@@ -299,11 +299,11 @@ The presentation describes student control after a 2\,s initial hold. The hold r
 
 \section{Experiments and Results}
 \subsection{Evidence and evaluation scope}
-The main quantitative results below are transcribed from the supplied class presentation~\cite{presentation}. The pick dataset count is also corroborated by its immutable release receipt. These evidence sources have different scope: aggregate presentation counts report student outcomes; generation receipts report teacher data yield; local evaluation artifacts describe individual diagnostic runs. We do not merge them into a single rate or replace one with a newer but differently configured diagnostic. In particular, the presentation does not supply a checkpoint hash, initialization manifest, or full per-episode scoring trace for each table cell. Appendix~\ref{app:evidence} records this limitation and the required follow-up for a publication-grade benchmark.
+Pick and drawer results below are transcribed from the supplied class presentation~\cite{presentation}; pick-and-place counts were subsequently supplied by the authors. The pick dataset count is also corroborated by its immutable release receipt. These evidence sources have different scope: aggregate presentation and author-supplied counts report student outcomes; generation receipts report teacher data yield; local evaluation artifacts describe individual diagnostic runs. We do not merge them into a single rate or replace one with a newer but differently configured diagnostic. In particular, the presentation does not supply a checkpoint hash, initialization manifest, or full per-episode scoring trace for each table cell. Appendix~\ref{app:evidence} records this limitation and the required follow-up for a publication-grade benchmark.
 
 \begin{table}[t]
 \centering\small
-\caption{\textbf{Presentation-reported closed-loop student results.} Entries are successes/trials (percentage). Unequal denominators are retained. ``Pending'' is an unreported result, not a zero.}
+\caption{\textbf{Reported closed-loop student results.} Entries are successes/trials (percentage). Pick and drawer counts come from the presentation; pick-and-place counts were subsequently supplied by the authors. Unequal denominators are retained.}
 \label{tab:results}
 \begin{tabular}{lccc}
 \toprule
@@ -311,7 +311,8 @@ Task & DP/KD & N1.7 ES & N1.7 CR\\
 \midrule
 Pick & 15/20 & 17/20 & 13/30\\
  & (75.0\%) & (85.0\%) & (43.3\%)\\
-Pick and place & Pending & Pending & Pending\\
+Pick and place & 10/20 & 13/20 & 9/20\\
+ & (50.0\%) & (65.0\%) & (45.0\%)\\
 Open drawer & 11/20 & 8/20 & 6/20\\
  & (55.0\%) & (40.0\%) & (30.0\%)\\
 \bottomrule
@@ -322,15 +323,15 @@ Open drawer & 11/20 & 8/20 & 6/20\\
 The pick teacher produces 8,966 successful episodes out of 9,600 attempts, a yield of 93.4\%. The attempts select distinct references uniformly without replacement before outcomes, and export only successful executions. This confirms that the teacher can supply a substantial visual training corpus within the reference distribution. It does not measure performance from arbitrary fresh starts: the release explicitly uses native reference starts. Appearance augmentation increases visual diversity without creating additional independent physical success trials. The counts therefore support a data-generation capability claim, not a 93.4\% student or hardware success claim.
 
 \subsection{Visual-policy performance}
-For pick, N1.7 ES has the highest reported point estimate at 85.0\%, followed by KD at 75.0\% and CR at 43.3\%. For drawer opening, KD has the highest point estimate at 55.0\%, followed by ES at 40.0\% and CR at 30.0\%. This reversal suggests that a model's relative performance may depend on the interaction, but it is not a causal conclusion about architecture: training budgets, checkpoints, and sampled conditions have not been established as matched.
+For pick, N1.7 ES has the highest reported point estimate at 85.0\%, followed by KD at 75.0\% and CR at 43.3\%. For pick and place, ES also has the highest point estimate at 65.0\%, followed by KD at 50.0\% and CR at 45.0\%. For drawer opening, KD has the highest point estimate at 55.0\%, followed by ES at 40.0\% and CR at 30.0\%. This reversal suggests that a model's relative performance may depend on the interaction, but it is not a causal conclusion about architecture: training budgets, checkpoints, and sampled conditions have not been established as matched.
 
-Figure~\ref{fig:results} shows the counts with marginal 95\% Wilson intervals. For pick, these intervals are approximately 53--89\% (KD), 64--95\% (ES), and 27--61\% (CR). For drawer they are 34--74\%, 22--61\%, and 15--52\%, respectively. The intervals communicate uncertainty from small counts under a binomial approximation; correlated trials or non-random selection can introduce additional uncertainty. We therefore avoid statistical-superiority claims and do not average tasks with missing values or unequal denominators into a headline score.
+Figure~\ref{fig:results} shows the counts with marginal 95\% Wilson intervals. For pick, these intervals are approximately 53--89\% (KD), 64--95\% (ES), and 27--61\% (CR). For pick and place, they are 30--70\% (KD), 43--82\% (ES), and 26--66\% (CR); for drawer they are 34--74\%, 22--61\%, and 15--52\%, respectively. The intervals communicate uncertainty from small counts under a binomial approximation; correlated trials or non-random selection can introduce additional uncertainty. We therefore avoid statistical-superiority claims and do not pool tasks with unequal denominators into a headline score.
 
-\begin{figure}[t]
-\centering\includegraphics[width=\columnwidth]{figures/results.pdf}
-\caption{\textbf{Observed student success with sample uncertainty.} Bars reproduce Table~\ref{tab:results}; error bars are marginal 95\% Wilson intervals. Model/run differences are not controlled ablations. No pick-and-place bar is shown because those results are pending.}
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{figures/results.pdf}
+\caption{\textbf{Observed student success with sample uncertainty.} Bars reproduce Table~\ref{tab:results}; error bars are marginal 95\% Wilson intervals. Model/run differences are not controlled ablations.}
 \label{fig:results}
-\end{figure}
+\end{figure*}
 
 \subsection{Qualitative hardware deployment}
 The presentation shows two real-robot pick deployment examples on a G1 with Wuji hands (Fig.~\ref{fig:hardware}). The intended deployment interface uses the onboard ego camera and body state to drive the same SONIC and hand-control stack. These examples establish qualitative hardware integration in the project, but the supplied material does not include a complete trial log, denominator, or scoring trace. We therefore report hardware deployment qualitatively and do not infer a two-for-two rate or a general sim-to-real success percentage from two illustrations. The separate ForceMan manuscript's nine-task hardware results are not results of this dexterous class project.
@@ -368,10 +369,10 @@ A teacher cannot guarantee success for unreachable grasps or inconsistent refere
 Success-only offline data omit failed recoveries and learner-induced states. The student also lacks measured finger input, which may increase ambiguity during occluded contact. Corrective teacher data, explicit recovery coverage, and controlled hand-state ablations are natural next steps. The present results do not establish which of these factors causes individual failures.
 
 \paragraph{Incomplete benchmark and hardware coverage.}
-Pick-and-place scores and a scored hardware trial set remain pending. A reproducible comparison should match checkpoint selection, seeds, timing, and scoring, then report repeated training seeds, fresh starts, task completion, and contact quality. General applicability beyond the demonstrated task set remains a hypothesis.
+A scored hardware trial set and complete per-episode provenance for the reported student counts remain pending. A reproducible comparison should match checkpoint selection, seeds, timing, and scoring, then report repeated training seeds, fresh starts, task completion, and contact quality. General applicability beyond the demonstrated task set remains a hypothesis.
 
 \section{Conclusion}
-We presented an agent-assisted route from language-described manipulation to whole-body dexterous control. Paired robot--object references make task intent explicit, a physical residual teacher learns feasible execution through a frozen SONIC prior and Wuji finger commands, and successful executions become ego-visual training data. The project constructs three interaction tasks, reports closed-loop pick and drawer results for KD and GR00T N1.7 students, and demonstrates qualitative hardware integration. The central lesson is that reference programs can organize a reusable learning pipeline, provided kinematic intent, physical success, rendered observations, and applied actions remain distinct and verifiable.
+We presented an agent-assisted route from language-described manipulation to whole-body dexterous control. Paired robot--object references make task intent explicit, a physical residual teacher learns feasible execution through a frozen SONIC prior and Wuji finger commands, and successful executions become ego-visual training data. The project constructs three interaction tasks, reports closed-loop results on all three tasks for KD and GR00T N1.7 students, and demonstrates qualitative hardware integration. The central lesson is that reference programs can organize a reusable learning pipeline, provided kinematic intent, physical success, rendered observations, and applied actions remain distinct and verifiable.
 
 {\footnotesize
 \bibliographystyle{unsrt}
@@ -431,14 +432,13 @@ The inspected KD implementation has a DINOv3 ViT-B/16 encoder and a six-block, 7
 
 \section{Evidence Boundaries and Author Follow-Up}
 \label{app:evidence}
-The editable report includes machine-readable result counts and figure provenance. The main result table comes from slide 11 of \emph{VLA class presentation}; the hardware images come from slide 13. The accompanying ForceMan manuscript supplies conceptual context, not additional dexterous results. Images of references and rendered scenes are labeled as such, and no generated illustration is presented as experimental evidence.
+The editable report includes machine-readable result counts and figure provenance. Pick and drawer results come from slide 11 of \emph{VLA class presentation}; pick-and-place results were supplied by the authors after that presentation (KD 10/20, ES 13/20, CR 9/20). The hardware images come from slide 13. The accompanying ForceMan manuscript supplies conceptual context, not additional dexterous results. Images of references and rendered scenes are labeled as such, and no generated illustration is presented as experimental evidence.
 
 The verified pick release identifier begins \texttt{910a03bb5fee}; it contains 8,966 successful episodes and 6,285,166 frames. Its teacher checkpoint 6999 corresponds to 7,000 cumulative completed updates, with the final 1,000 adapting to the new yaw-range bundle; ``6999'' is a zero-based save index, not the update count. The small teacher video uses this checkpoint and three native-start reference cases. It is independent of the presentation's visual-policy table.
 
 Before a publication submission, the following items should be completed:
 \begin{enumerate}
 \item Link each reported student table cell to its checkpoint, dataset release, seed list, initial-pose sampler, hold duration, inference mode, and success-contract hash.
-\item Add quantitative pick-and-place results, or retain its status as a demonstrated task construction without a scored visual-policy evaluation.
 \item Add a hardware trial manifest with task, checkpoint, calibration, conditions, successes, failures, and total attempts. Two presentation images alone cannot supply this statistic.
 \item Verify whether every reported result uses the same initialization and appearance distribution. Historical recorded-start or fixed-appearance diagnostics must remain separate from fresh-pose randomized evaluation.
 \item Record task-specific tool provenance and human revision effort before making claims about autonomous generation or reduced labor.

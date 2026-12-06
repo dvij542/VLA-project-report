@@ -4,7 +4,7 @@
 
 Dvij Kalaria and Zi Wang
 
-- [Read the full report (PDF)](report.pdf) — 11 pages, including the one-page extended abstract.
+- [Read the full report (PDF)](report.pdf) — 12 pages, including the one-page extended abstract.
 - [Read the extended abstract](extended_abstract.pdf).
 - [Edit the LaTeX source](main.tex).
 
@@ -37,12 +37,12 @@ python -m pip install matplotlib numpy Pillow
 python make_figures.py
 ```
 
-`presentation_results.csv` preserves the counts reported in the presentation. `figure_provenance.json`, `evidence_manifest.json`, and `validation.json` document figure sources, evidence boundaries, and report checks. Paths to experiment records in the evidence manifest refer to the original experiment workspace; these records and training datasets are not bundled here.
+`presentation_results.csv` preserves the presentation counts and the subsequent author-supplied pick-and-place counts. `figure_provenance.json`, `evidence_manifest.json`, and `validation.json` document figure sources, evidence boundaries, and report checks. Paths to experiment records in the evidence manifest refer to the original experiment workspace; these records and training datasets are not bundled here.
 
 ## Evidence and remaining author updates
 
 - Pick and drawer student results are transcribed from the supplied presentation, with their original denominators.
-- Pick-and-place student results remain pending; no missing counts have been invented.
+- Pick-and-place results supplied by the authors: KD **10/20 (50%)**, N1.7 ES **13/20 (65%)**, N1.7 CR **9/20 (45%)**.
 - Hardware examples are qualitative because a scored hardware trial set was not supplied.
 - Teacher rollout yield, student evaluation results, and hardware examples are reported separately.
 - The implemented KD baseline uses flow matching and Euler sampling; the report identifies it as a diffusion-family baseline.

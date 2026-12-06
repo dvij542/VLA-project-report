@@ -75,16 +75,19 @@ fig.subplots_adjust(wspace=.02)
 save(fig,'physical_teacher')
 
 rows=[('Pick','DP/KD',15,20),('Pick','N1.7 ES',17,20),('Pick','N1.7 CR',13,30),
+      ('Pick and place','DP/KD',10,20),('Pick and place','N1.7 ES',13,20),('Pick and place','N1.7 CR',9,20),
       ('Drawer','DP/KD',11,20),('Drawer','N1.7 ES',8,20),('Drawer','N1.7 CR',6,20)]
 def wilson(k,n):
     z=1.959963984540054; p=k/n;den=1+z*z/n
     c=(p+z*z/(2*n))/den;h=z*math.sqrt(p*(1-p)/n+z*z/(4*n*n))/den
     return c-h,c+h
 with (ROOT/'presentation_results.csv').open('w') as f:
-    w=csv.writer(f);w.writerow(['task','student','successes','trials','fraction','wilson95_low','wilson95_high','source'])
-    for task,model,k,n in rows:w.writerow([task,model,k,n,k/n,*wilson(k,n),'VLA class presentation.pdf, slide 11'])
-fig,axs=plt.subplots(1,2,figsize=(6,3.5),sharey=True)
-for ax,task in zip(axs,['Pick','Drawer']):
+    w=csv.writer(f, lineterminator='\n');w.writerow(['task','student','successes','trials','fraction','wilson95_low','wilson95_high','source'])
+    for task,model,k,n in rows:
+        source = 'Author-supplied pick-and-place counts (report update)' if task == 'Pick and place' else 'VLA class presentation.pdf, slide 11'
+        w.writerow([task,model,k,n,k/n,*wilson(k,n),source])
+fig,axs=plt.subplots(1,3,figsize=(9,3.5),sharey=True)
+for ax,task in zip(axs,['Pick','Pick and place','Drawer']):
     for i,(_,model,k,n) in enumerate(r for r in rows if r[0]==task):
         p=k/n;lo,hi=wilson(k,n)
         ax.bar(i,p,width=.59,color=[BLUE,TEAL,ORANGE][i],alpha=.9)
@@ -108,7 +111,7 @@ provenance={
  'tasks':'Supplied VLA class presentation, slide 9, three unaltered embedded images.',
  'references':'Supplied VLA class presentation, slide 6, two unaltered embedded images.',
  'physical_teacher':'Existing RL6999 evaluation, episode00, third_person frames0000/0350/0700; no new rollout.',
- 'results':'Supplied VLA class presentation slide11; Wilson95 marginal intervals computed from reported counts.',
+ 'results':'Pick/drawer: supplied VLA class presentation slide11. Pick and place: author-supplied counts KD10/20, ES13/20, CR9/20. Wilson95 marginal intervals computed from reported counts.',
  'hardware':'Supplied VLA class presentation slide13; two embedded real-robot images. No numerical hardware success claim.'}
 (ROOT/'figure_provenance.json').write_text(json.dumps(provenance,indent=2)+'\n')
 print('Generated six figure sets and source-backed result CSV.')

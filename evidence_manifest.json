@@ -124,12 +124,29 @@
   "claim_limits": [
     "No first-ever whole-body dexterous claim",
     "No numerical hardware success rate",
-    "No fabricated pick-and-place rate",
-    "Slide-level student counts not independently mapped to all checkpoint/seed/scoring manifests",
+    "Pick-and-place rates transcribed from explicit author-supplied counts",
+    "Reported student counts not independently mapped to all checkpoint/seed/scoring manifests",
     "Native-start data yield not fresh-pose generalization",
     "KD uses flow matching, not exact canonical DDPM Diffusion Policy",
     "Task-independent interface does not imply identical audited reward coefficients across every task",
     "Prior ForceMan nine-task results not imported",
     "No new simulations/training or exhaustive corpus audits in this report task"
-  ]
+  ],
+  "author_supplied_counts": {
+    "pick_and_place": {
+      "KD": [
+        10,
+        20
+      ],
+      "N1.7 ES": [
+        13,
+        20
+      ],
+      "N1.7 CR": [
+        9,
+        20
+      ]
+    }
+  },
+  "author_supplied_counts_source": "Explicit author request to update the report with pick-and-place counts; no new evaluation was run."
 }

@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "page_count": 11,
+  "page_count": 12,
   "extended_abstract_page_count": 1,
   "figure_count": 6,
   "resolved_citations": 14,
@@ -9,11 +9,14 @@
   "presentation_result_counts_checked": true,
   "pick_generation_count_identity_checked": true,
   "visual_checks": [
-    "initial full-document contact sheet",
-    "final pages1,3,9,10,11",
-    "final pipeline figure"
+    "Updated extended abstract (page 1)",
+    "Updated results table (page 9)",
+    "Updated three-task results figure (page 10)",
+    "Updated evidence appendix (page 12)"
   ],
-  "scope": "Typesetting, source provenance, data transcription, and inspected implementation contracts; not a new evaluation or independent validation of every presentation result",
-  "pdf_sha256": "2160b8fe145032c3096feabb777b9e08822ef9e8ae8caeab31f2faf6a822d006",
-  "tex_sha256": "13ba41f4e5048e1cd93017aba6bee2f3cb6f222353415b218ba5a2499e8c06b2"
+  "scope": "Typesetting, source provenance, presentation and author-supplied result transcription, and inspected implementation contracts; not a new evaluation or independent validation of each reported outcome",
+  "pdf_sha256": "96ab619a858f7e546913650ffbbbf378c73411018b55825f37422cbff7921671",
+  "tex_sha256": "3ff5d33adb9c9d8d09460cd87e58569f86f6cc1cf5870fa9d640449a192aec73",
+  "author_supplied_pick_and_place_counts_checked": true,
+  "result_rows": 9
 }

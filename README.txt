@@ -8,7 +8,7 @@ references.bib        References, including the supplied prior manuscript and sl
 figures/              Six PDF and PNG figure sets
 source_assets/        Only the project image assets used to reproduce figures
 make_figures.py       Deterministic figure and Wilson-interval generation
-presentation_results.csv  Exact presentation counts, preserving denominators
+presentation_results.csv  Presentation and author-supplied counts, preserving denominators
 figure_provenance.json    Origin and interpretation of every figure
 evidence_manifest.json   Source files, hashes, inspected contracts, and claim limits
 validation.json          Build, page, count, and citation checks
@@ -28,10 +28,11 @@ All image inputs needed by this script are included. Figures preserve image
 aspect ratios. No new simulation or generated experimental imagery is involved.
 
 AUTHOR ITEMS TO COMPLETE
-1. Pick-and-place visual-policy counts are TBD in the supplied presentation.
+1. Pick-and-place counts were subsequently supplied by the authors:
+   KD 10/20 (50%), N1.7 ES 13/20 (65%), N1.7 CR 9/20 (45%).
 2. Hardware slide shows two examples but no scored trial set; no hardware rate
    has been inferred from those images.
-3. Main result cells use the class presentation's aggregate counts. Link each
+3. Main result cells use presentation and subsequent author-supplied counts. Link each
    cell to its exact checkpoint, seed/pose manifest, hold and inference mode,
    and scoring contract before treating the table as a controlled benchmark.
 4. The broad 'first whole-body + dexterous manipulation' claim was narrowed in
@@ -43,7 +44,7 @@ AUTHOR ITEMS TO COMPLETE
 
 SCOPE
 The pick teacher's 8966/9600 data yield, the three-case RL teacher diagnostic,
-the presentation's visual-student counts, and qualitative hardware examples
+the presentation/author-supplied student counts, and hardware examples
 are kept separate. The supplied ForceMan manuscript's nine-task hardware
 results are not imported into this class-project report.
 

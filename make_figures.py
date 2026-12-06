@@ -1,158 +1,161 @@
-"""Reproducible report figures, using supplied slides and existing experiment frames.
+#!/usr/bin/env python3
+# /// script
+# requires-python = ">=3.10"
+# dependencies = ["matplotlib", "numpy", "Pillow"]
+# ///
+"""Build the image and chart figures of the report at their printed size.
 
-No synthetic evidence, new simulation, or image stretching is used.
-Run with the repository .venv Python (matplotlib, numpy, Pillow).
+    uv run make_figures.py        # figures 2-7
+    uv run make_pipeline.py       # figure 1 (vector schematic)
+
+Every figure shares the palette and typeface of make_pipeline.py. Frames come
+unmodified from source_assets/ (see keyframe_manifest.json and
+randomization_manifest.json); nothing is recolored, warped, or synthesized.
 """
 from pathlib import Path
 import csv
 import json
-import math
+
 import matplotlib
-matplotlib.use('Agg')
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
-from PIL import Image
 import numpy as np
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parent
-FIG = ROOT / 'figures'
+FIG = ROOT / "figures"
 FIG.mkdir(exist_ok=True)
-plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 9,
-                     'pdf.fonttype': 42, 'ps.fonttype': 42,
-                     'image.interpolation': 'none', 'image.resample': False})
-BLUE, TEAL, ORANGE, DARK = '#315b88', '#237e78', '#c47a29', '#22313e'
 
-def save(fig, name):
-    # PDF keeps source image pixels intact; typography and geometry remain vector.
-    fig.savefig(FIG / (name+'.pdf'), dpi=600, bbox_inches='tight', pad_inches=.035)
-    fig.savefig(FIG / (name+'.png'), dpi=600, bbox_inches='tight', pad_inches=.035)
-    plt.close(fig)
+INK, MUTED, BORDER = "#202B36", "#526171", "#C8D0DA"
+ACCENT, ACCENT_TEXT, ACCENT_LIGHT = "#76A51F", "#4E7015", "#BCD38C"
+NEUTRAL_BAR = "#9AA6B4"
+FULL, COLUMN = 7.06, 3.40  # printed widths in inches
+SMALL, LABEL = 7.0, 8.0
 
-def box(ax, x, y, w, h, heading, body, color):
-    ax.add_patch(FancyBboxPatch((x,y),w,h,boxstyle='round,pad=0.018,rounding_size=0.04',
-                              facecolor=color+'12', edgecolor=color, linewidth=1.2))
-    ax.text(x+w/2,y+h-.20,heading,ha='center',va='center',weight='bold',color=color,fontsize=12)
-    ax.text(x+w/2,y+h/2-.13,body,ha='center',va='center',fontsize=11.5,linespacing=1.35,color=DARK)
+plt.rcParams.update({
+    "font.family": ["Liberation Sans", "DejaVu Sans"],
+    "font.size": SMALL, "pdf.fonttype": 42, "ps.fonttype": 42,
+    "axes.edgecolor": BORDER, "axes.linewidth": 0.8,
+    "text.color": INK, "axes.labelcolor": INK,
+    "xtick.color": INK, "ytick.color": INK,
+    # Keep source image pixels intact in the PDF; text and geometry stay vector.
+    "image.interpolation": "none", "image.resample": False,
+})
 
-fig, ax = plt.subplots(figsize=(13,4.5))
-ax.set_position([0,0,1,1])
-ax.set_xlim(0,13); ax.set_ylim(0,4.5); ax.axis('off')
-box(ax,.12,2.08,2.7,2.02,'1  GENERATE REFERENCES',
-    'Task + scene assets\nAgent + human review\nMotion tools / contact IK\nRobot + object references', BLUE)
-box(ax,3.4,2.08,2.7,2.02,'2  PHYSICAL TEACHER',
-    'Reference + live state\nLatent + finger residuals\nSONIC + Wuji drives\nFree robot and object', TEAL)
-box(ax,6.68,2.08,2.7,2.02,'3  RECORD & RENDER',
-    'Keep successful rollouts\nExecuted states + actions\nRandomize appearance\nLeRobot episodes', ORANGE)
-box(ax,9.96,2.08,2.85,2.02,'4  VISUAL STUDENT',
-    'Ego RGB + body state\nDP/KD or N1.7 ES / CR\n64D token + 40 hand targets\nPhysics / hardware control', BLUE)
-for x in [2.85,6.13,9.41]:
-    ax.add_patch(FancyArrowPatch((x,3.09),(x+.5,3.09),arrowstyle='-|>',mutation_scale=15,color=DARK))
-ax.text(1.47,1.82,'KINEMATIC INTENT',ha='center',weight='bold',color=BLUE,fontsize=10)
-ax.text(4.75,1.82,'PHYSICAL FEASIBILITY',ha='center',weight='bold',color=TEAL,fontsize=10)
-ax.text(8.03,1.82,'EXECUTED DATA',ha='center',weight='bold',color=ORANGE,fontsize=10)
-ax.text(11.39,1.82,'DEPLOYABLE INPUTS',ha='center',weight='bold',color=BLUE,fontsize=10)
-ax.plot([.2,12.8],[1.52,1.52],color='#c9d1d8',lw=.8)
-ax.text(.22,1.17,'Shared action interface',weight='bold',color=DARK,fontsize=12)
-ax.text(.22,.72,r'$z_t=\mathrm{FSQ}(E(\bar\tau,t)+0.1\,\Delta z_t)$'+'\nTeacher corrects references; student predicts applied commands.',fontsize=12,color=DARK,va='center')
-ax.text(8.0,.78,'Frozen SONIC → 29 body targets\nWuji drives → 20 targets per hand',fontsize=12,color=DARK,va='center')
-save(fig,'pipeline')
+# Matched original-video frames replace presentation frames where available.
+OVERRIDES = json.loads((ROOT / "high_resolution_sources.json").read_text())["overrides"]
 
-# Preserve native source pixels; use matched original-video frames when available.
-high_resolution = json.loads((ROOT/'high_resolution_sources.json').read_text())
-image_overrides = high_resolution['overrides']
 
 def source_image(path):
-    return Image.open(ROOT / image_overrides.get(path, {}).get('path', path))
+    return Image.open(ROOT / OVERRIDES.get(str(path), {}).get("path", path))
 
-# Qualitative filmstrips correspond to the supplied PPTX animations.
-keyframes = json.loads((ROOT/'keyframe_manifest.json').read_text())
-clips = {clip['name']: clip for clip in keyframes['clips']}
 
-def filmstrip(names, titles, figsize, figure_name):
-    fig, axes = plt.subplots(len(names), 4, figsize=figsize, squeeze=False)
-    for row, (name, title) in enumerate(zip(names, titles)):
-        clip = clips[name]
-        for col, frame in enumerate(clip['frames']):
-            ax = axes[row, col]
-            ax.imshow(source_image(frame['path']))
+def save(fig, name):
+    fig.savefig(FIG / f"{name}.pdf", dpi=600)
+    fig.savefig(FIG / f"{name}.png", dpi=600)
+    plt.close(fig)
+
+
+def strip(rows, name, width=FULL, aspect=9 / 16, left=0.22, gap=0.035, top=0.0,
+          col_titles=None, groups=None):
+    """Grid of frames. rows = [(row label, [(image path, corner tag), ...]), ...]."""
+    ncol = len(rows[0][1])
+    group_gap = 0.10 if groups else 0.0
+    n_groups = len(groups) if groups else 1
+    head = 0.17 if (col_titles or groups) else top
+    panel_w = (width - left - gap * (ncol - 1) - group_gap * (n_groups - 1)) / ncol
+    panel_h = panel_w * aspect
+    height = head + len(rows) * panel_h + gap * (len(rows) - 1)
+    fig = plt.figure(figsize=(width, height))
+    per_group = ncol // n_groups
+    for r, (label, frames) in enumerate(rows):
+        y = height - head - (r + 1) * panel_h - r * gap
+        for c, (path, tag) in enumerate(frames):
+            x = left + c * (panel_w + gap) + (c // per_group) * group_gap
+            ax = fig.add_axes([x / width, y / height, panel_w / width, panel_h / height])
+            ax.imshow(source_image(path), aspect="auto")
             ax.set_xticks([]); ax.set_yticks([])
             for spine in ax.spines.values():
-                spine.set_edgecolor('#d6dde3'); spine.set_linewidth(.7)
-            ax.set_title(f"t = {frame['time_seconds']:.2f} s", fontsize=12, color=DARK, pad=5)
-            if col == 0:
-                ax.set_ylabel(title, fontsize=12, color=DARK, weight='bold', labelpad=12)
-    fig.subplots_adjust(left=.085, right=.995, bottom=.025, top=.95, wspace=.045, hspace=.28)
-    save(fig, figure_name)
+                spine.set_edgecolor(BORDER); spine.set_linewidth(0.8)
+            if tag:
+                ax.text(0.03, 0.05, tag, transform=ax.transAxes, fontsize=6.3, color="white",
+                        va="bottom", ha="left",
+                        bbox=dict(boxstyle="round,pad=0.22", fc=INK, ec="none", alpha=0.72))
+            if r == 0 and col_titles:
+                ax.set_title(col_titles[c], fontsize=LABEL, color=INK, pad=3.5)
+        if label:
+            fig.text((left - 0.07) / width, (y + panel_h / 2) / height, label, rotation=90,
+                     ha="center", va="center", fontsize=LABEL, weight="bold")
+    if groups:
+        for g, title in enumerate(groups):
+            x0 = left + g * per_group * (panel_w + gap) + g * group_gap
+            x1 = x0 + per_group * panel_w + (per_group - 1) * gap
+            fig.text((x0 + x1) / 2 / width, 1 - 0.075 / height, title, ha="center", va="center",
+                     fontsize=LABEL, weight="bold")
+    save(fig, name)
 
-filmstrip(['pick', 'pick_and_place', 'drawer'],
-          ['Pick', 'Pick and place', 'Open drawer'], (12, 6.0), 'tasks')
 
-fig, axs = plt.subplots(1,2,figsize=(6,2.55))
-for ax,idx,title in zip(axs,[8,7],['Pick-and-place reference','Drawer reference']):
-    ax.imshow(Image.open(ROOT/'source_assets'/f'slide-{idx:03d}.jpg'));ax.axis('off');ax.set_title(title,fontsize=12,color=DARK)
-fig.subplots_adjust(wspace=.03)
-save(fig,'references')
+keyframes = {c["name"]: c for c in json.loads((ROOT / "keyframe_manifest.json").read_text())["clips"]}
 
-frame_root=ROOT/'source_assets'/'teacher_episode00'
-fig,axs=plt.subplots(1,3,figsize=(12,3.0))
-for ax,frame,label in zip(axs,[0,350,700],['Start / initial hold','Approach and grasp','Terminal pickup and hold']):
-    ax.imshow(Image.open(frame_root/f'third_person_{frame:04d}.png'));ax.axis('off');ax.set_title(label,fontsize=13,color=DARK)
-fig.subplots_adjust(wspace=.02)
-save(fig,'physical_teacher')
 
-rows=[('Pick','DP/KD',15,20),('Pick','N1.7 ES',17,20),('Pick','N1.7 CR',13,30),
-      ('Pick and place','DP/KD',10,20),('Pick and place','N1.7 ES',13,20),('Pick and place','N1.7 CR',9,20),
-      ('Drawer','DP/KD',11,20),('Drawer','N1.7 ES',8,20),('Drawer','N1.7 CR',6,20)]
-def wilson(k,n):
-    z=1.959963984540054; p=k/n;den=1+z*z/n
-    c=(p+z*z/(2*n))/den;h=z*math.sqrt(p*(1-p)/n+z*z/(4*n*n))/den
-    return c-h,c+h
-with (ROOT/'presentation_results.csv').open('w') as f:
-    w=csv.writer(f, lineterminator='\n');w.writerow(['task','student','successes','trials','fraction','wilson95_low','wilson95_high','source'])
-    for task,model,k,n in rows:
-        source = 'Author-supplied pick-and-place counts (report update)' if task == 'Pick and place' else 'VLA class presentation.pdf, slide 11'
-        w.writerow([task,model,k,n,k/n,*wilson(k,n),source])
-fig,axs=plt.subplots(1,3,figsize=(9,3.5),sharey=True)
-for ax,task in zip(axs,['Pick','Pick and place','Drawer']):
-    for i,(_,model,k,n) in enumerate(r for r in rows if r[0]==task):
-        p=k/n;lo,hi=wilson(k,n)
-        ax.bar(i,p,width=.59,color=[BLUE,TEAL,ORANGE][i],alpha=.9)
-        ax.errorbar(i,p,yerr=np.array([[p-lo],[hi-p]]),fmt='none',ecolor=DARK,capsize=4,lw=1.2)
-        ax.text(i,.045,f'{k}/{n}',ha='center',va='bottom',color='white',weight='bold',fontsize=11)
-    ax.set_xticks(range(3),['DP/KD','N1.7\nES','N1.7\nCR']);ax.set_ylim(0,1.04);ax.set_title(task,weight='bold',fontsize=12)
-    ax.set_yticks(np.arange(0,1.01,.2),[f'{i}%' for i in range(0,101,20)]);ax.tick_params(labelsize=11);ax.grid(axis='y',alpha=.2);ax.set_axisbelow(True)
-    ax.spines[['top','right']].set_visible(False)
-axs[0].set_ylabel('Reported closed-loop success',fontsize=12)
-fig.tight_layout()
-save(fig,'results')
+def clip_frames(name):
+    return [(f["path"], f"{f['time_seconds']:.1f} s") for f in keyframes[name]["frames"]]
 
-filmstrip(['hardware_trial1', 'hardware_trial2'],
-          ['Hardware trial 1', 'Hardware trial 2'], (10, 9.0), 'hardware')
 
-# Appearance examples from nearby early playback times in the slide 9 reels.
-randomization = json.loads((ROOT/'randomization_manifest.json').read_text())
-fig, axes = plt.subplots(2, 4, figsize=(12, 4.2))
-for row, clip in enumerate(randomization['clips']):
-    for col, frame in enumerate(clip['frames']):
-        ax = axes[row, col]
-        ax.imshow(source_image(frame['path']))
-        ax.set_xticks([]); ax.set_yticks([])
-        ax.set_title(f"Variant {col + 1}  |  t = {frame['time_seconds']:.2f} s",
-                     fontsize=11, color=DARK, pad=6)
-        for spine in ax.spines.values():
-            spine.set_edgecolor('#d6dde3'); spine.set_linewidth(.7)
-        if col == 0:
-            ax.set_ylabel(clip['title'], fontsize=12, weight='bold', color=DARK, labelpad=12)
-fig.subplots_adjust(left=.085, right=.995, bottom=.025, top=.94, wspace=.045, hspace=.25)
-save(fig, 'visual_randomization')
+# Figure 2: the three tasks.
+strip([("Pick", clip_frames("pick")),
+       ("Pick and place", clip_frames("pick_and_place")),
+       ("Open drawer", clip_frames("drawer"))], "tasks")
 
-provenance={
- 'visual_randomization':'Eight unmodified frames from slide9 pick-and-place and drawer GIFs in the supplied PPTX. Four appearance examples per task from nearby early playback times. Exact members, frame indices, timestamps, and hashes in randomization_manifest.json. Not same-state counterfactual renders or camera-calibration evidence.',
- 'pipeline':'Original vector schematic of inspected project control/data interfaces; not experimental imagery.',
- 'tasks':'Four chronological key frames for each of three slide9 animations. Pick uses matched 1280x720 frames recovered from the original video (high_resolution_sources.json); other rows retain native 640x360 presentation frames. Timestamps follow the presentation playback clock; native-video alignment is documented. Original aspect ratios preserved. Randomized replays, not identified visual-student evaluation episodes. See keyframe_manifest.json.',
- 'references':'Supplied VLA class presentation, slide 6, two unaltered embedded images.',
- 'physical_teacher':'Existing RL6999 evaluation, episode00, third_person frames0000/0350/0700; no new rollout.',
- 'results':'Pick/drawer: supplied VLA class presentation slide11. Pick and place: author-supplied counts KD10/20, ES13/20, CR9/20. Wilson95 marginal intervals computed from reported counts.',
- 'hardware':'Four chronological key frames from each of two real-robot animations embedded in slide13 of the supplied PPTX. Original portrait frames and GIF timestamps preserved. No numerical hardware success claim. See keyframe_manifest.json.'}
-(ROOT/'figure_provenance.json').write_text(json.dumps(provenance,indent=2)+'\n')
-print('Generated seven figure sets and source-backed result CSV.')
+# Figure 3: agent-built kinematic references in the interactive viewer.
+strip([("", [("source_assets/slide-008.jpg", None), ("source_assets/slide-007.jpg", None)])],
+      "references", width=COLUMN, aspect=1018 / 1200, left=0.0,
+      col_titles=["Pick-and-place reference", "Drawer reference"])
+
+# Figure 4: one physical teacher rollout.
+strip([("", [(f"source_assets/teacher_episode00/third_person_{i:04d}.png", None)
+             for i in (0, 350, 700)])],
+      "physical_teacher", width=COLUMN, aspect=3 / 4, left=0.0,
+      col_titles=["Start", "Grasp", "Lift and hold"])
+
+# Figure 5: appearance variation in the dataset dump.
+randomization = json.loads((ROOT / "randomization_manifest.json").read_text())
+strip([(clip["title"], [(f["path"], None) for f in clip["frames"]])
+       for clip in randomization["clips"]], "visual_randomization")
+
+# Figure 7: two real-robot pick trials, four frames each.
+strip([("", clip_frames("hardware_trial1") + clip_frames("hardware_trial2"))],
+      "hardware", aspect=16 / 9, left=0.0, groups=["Real-robot trial 1", "Real-robot trial 2"])
+
+# Figure 6: closed-loop success of the visual students.
+rows = [("Pick", "DP", 15, 20), ("Pick", "N1.7 ES", 17, 20), ("Pick", "N1.7 CR", 13, 30),
+        ("Pick and place", "DP", 10, 20), ("Pick and place", "N1.7 ES", 13, 20),
+        ("Pick and place", "N1.7 CR", 9, 20),
+        ("Open drawer", "DP", 11, 20), ("Open drawer", "N1.7 ES", 8, 20),
+        ("Open drawer", "N1.7 CR", 6, 20)]
+with (ROOT / "presentation_results.csv").open("w") as f:
+    w = csv.writer(f, lineterminator="\n")
+    w.writerow(["task", "student", "successes", "trials", "fraction"])
+    for task, model, k, n in rows:
+        w.writerow([task, model, k, n, k / n])
+
+colors = {"DP": NEUTRAL_BAR, "N1.7 ES": ACCENT, "N1.7 CR": ACCENT_LIGHT}
+fig, axs = plt.subplots(1, 3, figsize=(COLUMN, 1.72), sharey=True)
+for ax, task in zip(axs, ["Pick", "Pick and place", "Open drawer"]):
+    for i, (_, model, k, n) in enumerate(r for r in rows if r[0] == task):
+        p = k / n
+        ax.bar(i, p, width=0.66, color=colors[model])
+        ax.text(i, p + 0.025, f"{100 * p:.0f}%", ha="center", va="bottom", fontsize=SMALL,
+                weight="bold")
+    ax.set_xticks(range(3), ["DP", "N1.7\nES", "N1.7\nCR"])
+    ax.set_ylim(0, 1.0)
+    ax.set_yticks(np.arange(0, 1.01, 0.25), [f"{v}%" for v in range(0, 101, 25)])
+    ax.set_title(task, fontsize=LABEL, weight="bold", pad=4)
+    ax.grid(axis="y", color=BORDER, linewidth=0.5, alpha=0.7)
+    ax.set_axisbelow(True)
+    ax.tick_params(length=0, pad=2.5)
+    ax.spines[["top", "right", "left"]].set_visible(False)
+axs[0].set_ylabel("Closed-loop success")
+fig.subplots_adjust(left=0.135, right=0.995, bottom=0.185, top=0.885, wspace=0.10)
+save(fig, "results")
+print("wrote figures 2-7")

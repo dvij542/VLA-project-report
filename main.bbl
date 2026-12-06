@@ -1,5 +1,43 @@
 \begin{thebibliography}{10}
 
+\bibitem{opentv}
+Xuxin Cheng, Jialong Li, Shiqi Yang, Ge~Yang, and Xiaolong Wang.
+\newblock {Open-TeleVision}: Teleoperation with immersive active visual
+  feedback.
+\newblock {\em arXiv preprint arXiv:2407.01512}, 2024.
+
+\bibitem{humanplus}
+Zipeng Fu, Qingqing Zhao, Qi~Wu, Gordon Wetzstein, and Chelsea Finn.
+\newblock {HumanPlus}: Humanoid shadowing and imitation from humans.
+\newblock {\em arXiv preprint arXiv:2406.10454}, 2024.
+
+\bibitem{omnih2o}
+Tairan He, Zhengyi Luo, Xialin He, et~al.
+\newblock {OmniH2O}: Universal and dexterous human-to-humanoid whole-body
+  teleoperation and learning.
+\newblock {\em arXiv preprint arXiv:2406.08858}, 2024.
+
+\bibitem{twist}
+Yanjie Ze, Zixuan Chen, Jo{\~a}o~Pedro Ara{\'u}jo, et~al.
+\newblock {TWIST}: Teleoperated whole-body imitation system.
+\newblock {\em arXiv preprint arXiv:2505.02833}, 2025.
+
+\bibitem{humdex}
+Liang Heng, Yihe Tang, Jiajun Xu, Henghui Bao, Di~Huang, and Yue Wang.
+\newblock {HumDex}: Humanoid dexterous manipulation made easy.
+\newblock {\em arXiv preprint arXiv:2603.12260}, 2026.
+
+\bibitem{kimodo}
+Davis Rempe, Mathis Petrovich, Ye~Yuan, et~al.
+\newblock Kimodo: Scaling controllable human motion generation.
+\newblock {\em arXiv preprint arXiv:2603.15546}, 2026.
+
+\bibitem{dexweave}
+Naichuan Sun, Haotian Shen, Yizhang Zhang, et~al.
+\newblock {DexWeave}: Learning dexterous humanoid loco-manipulation from human
+  demonstrations.
+\newblock {\em arXiv preprint arXiv:2609.34724}, 2026.
+
 \bibitem{viral}
 Tairan He, Zi~Wang, Haoru Xue, et~al.
 \newblock {VIRAL}: Visual sim-to-real at scale for humanoid loco-manipulation.
@@ -11,28 +49,15 @@ Haoru Xue, Tairan He, Zi~Wang, et~al.
   transfer.
 \newblock {\em arXiv preprint arXiv:2512.01061}, 2025.
 
-\bibitem{forceman}
-{Authors omitted in supplied manuscript}.
-\newblock Learning forceful whole-body humanoid manipulation from kinematic
-  task references, 2026.
-\newblock Unpublished manuscript supplied by the project authors; ForceMan
-  version 11. Distinct from this class-project evaluation.
-
-\bibitem{dreamvla}
-Kevin Park, Izat Rasyad, Dvij Kalaria, and Shankar Sastry.
-\newblock {DreamVLA}: From generated human motions to humanoid
-  vision-language-action policies.
-\newblock {\em arXiv preprint arXiv:2611.10872}, 2026.
+\bibitem{eureka}
+Yecheng~Jason Ma, William Liang, Guanzhi Wang, et~al.
+\newblock Eureka: Human-level reward design via coding large language models.
+\newblock {\em arXiv preprint arXiv:2310.12931}, 2023.
 
 \bibitem{codeaspolicies}
 Jacky Liang, Wenlong Huang, Fei Xia, et~al.
 \newblock Code as policies: Language model programs for embodied control.
 \newblock {\em arXiv preprint arXiv:2209.07753}, 2022.
-
-\bibitem{kimodo}
-Davis Rempe, Mathis Petrovich, Ye~Yuan, et~al.
-\newblock Kimodo: Scaling controllable human motion generation.
-\newblock {\em arXiv preprint arXiv:2603.15546}, 2026.
 
 \bibitem{hmg}
 Kevin Lin, Ajay Mandlekar, Caelan~Reed Garrett, et~al.
@@ -40,16 +65,10 @@ Kevin Lin, Ajay Mandlekar, Caelan~Reed Garrett, et~al.
   whole-body planning.
 \newblock {\em arXiv preprint arXiv:2605.27724}, 2026.
 
-\bibitem{humdex}
-Liang Heng, Yihe Tang, Jiajun Xu, Henghui Bao, Di~Huang, and Yue Wang.
-\newblock {HumDex}: Humanoid dexterous manipulation made easy.
-\newblock {\em arXiv preprint arXiv:2603.12260}, 2026.
-
-\bibitem{dexweave}
-Naichuan Sun, Haotian Shen, Yizhang Zhang, et~al.
-\newblock {DexWeave}: Learning dexterous humanoid loco-manipulation from human
-  demonstrations.
-\newblock {\em arXiv preprint arXiv:2609.34724}, 2026.
+\bibitem{ppo}
+John Schulman, Filip Wolski, Prafulla Dhariwal, Alec Radford, and Oleg Klimov.
+\newblock Proximal policy optimization algorithms.
+\newblock {\em arXiv preprint arXiv:1707.06347}, 2017.
 
 \bibitem{sonic}
 Zhengyi Luo, Ye~Yuan, Tingwu Wang, et~al.
@@ -57,10 +76,39 @@ Zhengyi Luo, Ye~Yuan, Tingwu Wang, et~al.
   control.
 \newblock {\em arXiv preprint arXiv:2511.07820}, 2025.
 
+\bibitem{lerobot}
+Remi Cadene, Simon Alibert, Alexander Soare, et~al.
+\newblock {LeRobot}: State-of-the-art machine learning for real-world robotics
+  in {PyTorch}.
+\newblock \url{https://github.com/huggingface/lerobot}, 2024.
+
 \bibitem{dp}
 Cheng Chi, Zhenjia Xu, Siyuan Feng, et~al.
 \newblock Diffusion policy: Visuomotor policy learning via action diffusion.
 \newblock {\em arXiv preprint arXiv:2303.04137}, 2023.
+
+\bibitem{groot}
+{NVIDIA}, Johan Bjorck, Fernando Casta{\~n}eda, Nikita Cherniadev, et~al.
+\newblock {GR00T N1}: An open foundation model for generalist humanoid robots.
+\newblock {\em arXiv preprint arXiv:2503.14734}, 2025.
+
+\bibitem{domainrand}
+Josh Tobin, Rachel Fong, Alex Ray, Jonas Schneider, Wojciech Zaremba, and
+  Pieter Abbeel.
+\newblock Domain randomization for transferring deep neural networks from
+  simulation to the real world.
+\newblock {\em arXiv preprint arXiv:1703.06907}, 2017.
+
+\bibitem{dreamvla}
+Kevin Park, Izat Rasyad, Dvij Kalaria, and Shankar Sastry.
+\newblock {DreamVLA}: From generated human motions to humanoid
+  vision-language-action policies.
+\newblock {\em arXiv preprint arXiv:2611.10872}, 2026.
+
+\bibitem{flowmatching}
+Yaron Lipman, Ricky T.~Q. Chen, Heli Ben-Hamu, Maximilian Nickel, and Matt Le.
+\newblock Flow matching for generative modeling.
+\newblock {\em arXiv preprint arXiv:2210.02747}, 2022.
 
 \bibitem{flow}
 Xingchao Liu, Chengyue Gong, and Qiang Liu.
@@ -68,15 +116,14 @@ Xingchao Liu, Chengyue Gong, and Qiang Liu.
   rectified flow.
 \newblock {\em arXiv preprint arXiv:2209.03003}, 2022.
 
-\bibitem{ppo}
-John Schulman, Filip Wolski, Prafulla Dhariwal, Alec Radford, and Oleg Klimov.
-\newblock Proximal policy optimization algorithms.
-\newblock {\em arXiv preprint arXiv:1707.06347}, 2017.
+\bibitem{fsq}
+Fabian Mentzer, David Minnen, Eirikur Agustsson, and Michael Tschannen.
+\newblock Finite scalar quantization: {VQ-VAE} made simple.
+\newblock {\em arXiv preprint arXiv:2309.15505}, 2023.
 
-\bibitem{presentation}
-Dvij Kalaria and Zi~Wang.
-\newblock Humanoid loco-manipulation from agent-generated motion priors, 2026.
-\newblock Class project presentation supplied by the authors, slides 8, 11, and
-  13.
+\bibitem{dinov3}
+Oriane Sim{\'e}oni, Huy~V. Vo, Maximilian Seitzer, et~al.
+\newblock {DINOv3}.
+\newblock {\em arXiv preprint arXiv:2508.10104}, 2025.
 
 \end{thebibliography}
